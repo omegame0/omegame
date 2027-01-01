@@ -49,7 +49,7 @@ class QaEdgeCasesTest {
     fun appUpdate_isAllowedApkUrl_blocksSpoofsAndNonHttps() {
         assertTrue(AppUpdateManager.isAllowedApkUrl("https://github.com/org/repo/releases/download/v1/app.apk"))
         assertTrue(AppUpdateManager.isAllowedApkUrl("https://objects.githubusercontent.com/some/path.apk"))
-        assertTrue(AppUpdateManager.isAllowedApkUrl("https://dheekerrx-prog.github.io/omegames/app.apk"))
+        assertTrue(AppUpdateManager.isAllowedApkUrl("https://omegame0.github.io/omegame/app.apk"))
         assertFalse(AppUpdateManager.isAllowedApkUrl("https://omegame.netlify.app/app.apk"))
 
         assertFalse(AppUpdateManager.isAllowedApkUrl("http://github.com/org/repo/releases/download/v1/app.apk"))

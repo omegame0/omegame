@@ -26,14 +26,15 @@ test("website SEO, manifest, and APK download links target GitHub Pages & GitHub
   const manifest = JSON.parse(readWeb("manifest.webmanifest"));
   const workflow = fs.readFileSync(new URL("../../.github/workflows/pages.yml", import.meta.url), "utf8");
 
-  assert.ok(html.includes('href="https://dheekerrx-prog.github.io/omegames/"'));
-  assert.ok(html.includes("https://github.com/dheekerrx-prog/omegames/releases/download/1.0.1/omegame_1.0.1.apk"));
-  assert.ok(robots.includes("https://dheekerrx-prog.github.io/omegames/sitemap.xml"));
-  assert.ok(sitemap.includes("https://dheekerrx-prog.github.io/omegames/"));
+  assert.ok(html.includes('href="https://omegame0.github.io/omegame/"'));
+  assert.ok(html.includes("https://github.com/omegame0/omegame/releases/download/1.0.1/omegame_1.0.1.apk"));
+  assert.ok(robots.includes("https://omegame0.github.io/omegame/sitemap.xml"));
+  assert.ok(sitemap.includes("https://omegame0.github.io/omegame/"));
   assert.equal(manifest.start_url, "./");
   assert.equal(manifest.scope, "./");
   assert.equal(manifest.icons[0].src, "logo.png");
   assert.ok(workflow.includes('path: "website"'));
+  assert.ok(workflow.includes("enablement: true"));
   assert.ok(workflow.includes("actions/deploy-pages@"));
 });
 
@@ -66,7 +67,7 @@ test("website hides Admin/Creator tabs and controls by default with [hidden] CSS
 test("website app.js uses direct Firestore commit API with db_only status and APK host allowlist", () => {
   const appJs = readWeb("app.js");
   assert.ok(appJs.includes("function isAllowedApkUrl(raw)"));
-  assert.ok(appJs.includes('"dheekerrx-prog.github.io"'));
+  assert.ok(appJs.includes('"omegame0.github.io"'));
   assert.ok(appJs.includes("function firestoreCommitWrites(writes)"));
   assert.ok(appJs.includes('deliveryStatus: { stringValue: "db_only" }'));
   assert.ok(appJs.includes('setToServerValue: "REQUEST_TIME"'));

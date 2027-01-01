@@ -1,7 +1,7 @@
 # omegame — GitHub Pages Web App & Android APK Hub
 
-Expected GitHub Pages URL: **`https://dheekerrx-prog.github.io/omegames/`**
-Repository & Releases: **`https://github.com/dheekerrx-prog/omegames`**
+Expected GitHub Pages URL: **`https://omegame0.github.io/omegame/`**
+Repository & Releases: **`https://github.com/omegame0/omegame`**
 
 This folder is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons) designed to be hosted on **GitHub Pages** with zero server config.
 
@@ -14,14 +14,14 @@ This folder is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons
 - `tests/qa-edge-cases.test.mjs` — Automated Node test suite for static site checks and security guards
 
 ## Deploy on GitHub Pages
-1. Push this repository to GitHub (`dheekerrx-prog/omegames`).
+1. Push this repository to GitHub (`omegame0/omegame`).
 2. Open **Settings → Pages** in your GitHub repository.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions** (uses `.github/workflows/pages.yml` to publish `website/` automatically on every push to `main`).
-4. Wait ~1 minute and open **`https://dheekerrx-prog.github.io/omegames/`**.
+4. Wait ~1 minute and open **`https://omegame0.github.io/omegame/`**.
 
 ## Android APK Releases
 APKs are hosted directly on **GitHub Releases**, not inside `website/`:
-1. Create a new GitHub Release in `dheekerrx-prog/omegames` (for example tag `1.0.2`).
+1. Create a new GitHub Release in `omegame0/omegame` (for example tag `1.0.2`).
 2. Attach your signed APK (same signing key, higher `versionCode`).
 3. Update the release download link in `website/index.html` (and publish via the Creator console to update Firestore `appReleases/latest`).
 

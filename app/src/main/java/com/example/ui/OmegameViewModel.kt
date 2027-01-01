@@ -1627,7 +1627,7 @@ class OmegameViewModel(
         }
         val cleanApkUrl = apkUrl.trim()
         if (!AppUpdateManager.isAllowedApkUrl(cleanApkUrl)) {
-            _adminStatusMessage.value = "APK link must use https:// on GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io."
+            _adminStatusMessage.value = "APK link must use https:// on GitHub Releases, raw.githubusercontent.com, or omegame0.github.io."
             return
         }
         if (_isAdminActionBusy.value) return

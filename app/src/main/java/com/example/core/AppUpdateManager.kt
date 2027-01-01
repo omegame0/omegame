@@ -58,7 +58,7 @@ object AppUpdateManager {
         "github.com",
         "objects.githubusercontent.com",
         "raw.githubusercontent.com",
-        "dheekerrx-prog.github.io",
+        "omegame0.github.io",
     )
 
     fun isAllowedApkUrl(url: String): Boolean {
@@ -235,7 +235,7 @@ object AppUpdateManager {
         }
         if (!isAllowedApkUrl(release.apkUrl)) {
             return@withContext Result.failure(
-                IllegalArgumentException("Blocked untrusted APK download host. Use GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io."),
+                IllegalArgumentException("Blocked untrusted APK download host. Use GitHub Releases, raw.githubusercontent.com, or omegame0.github.io."),
             )
         }
         var outFile: File? = null

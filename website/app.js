@@ -2,14 +2,14 @@
   "use strict";
 
   const STORAGE_KEY = "omegame_pc_web_v2";
-  const DEFAULT_SITE_URL = "https://dheekerrx-prog.github.io/omegames/";
+  const DEFAULT_SITE_URL = "https://omegame0.github.io/omegame/";
   const FIREBASE_DEFAULT_PROJECT_ID = "gen-lang-client-0287332820";
   const FIRESTORE_DATABASE_ID = "ai-studio-android-lootpuls-132a008a-690d-498c-b44f-2a35a0e36cce";
   const ALLOWED_APK_HOSTS = new Set([
     "github.com",
     "objects.githubusercontent.com",
     "raw.githubusercontent.com",
-    "dheekerrx-prog.github.io",
+    "omegame0.github.io",
   ]);
   const ALLOWED_THEMES = ["mint", "cobalt", "amber", "crimson", "mono"];
   const RATES = {
@@ -2456,7 +2456,7 @@
         throw new Error("versionCode must be an integer between 1 and 1000000.");
       }
       if (!isAllowedApkUrl(apkUrl)) {
-        throw new Error("APK URL must use https:// on GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io.");
+        throw new Error("APK URL must use https:// on GitHub Releases, raw.githubusercontent.com, or omegame0.github.io.");
       }
 
       const releaseFields = {

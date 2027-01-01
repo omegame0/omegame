@@ -46,22 +46,22 @@ class UpdateAndRolesTest {
     fun `apk url allowlist accepts trusted hosts and rejects others`() {
         assertTrue(
             AppUpdateManager.isAllowedApkUrl(
-                "https://github.com/dheekerrx-prog/omegames/releases/download/v2.0/omegame.apk",
+                "https://github.com/omegame0/omegame/releases/download/v2.0/omegame.apk",
             ),
         )
         assertTrue(
             AppUpdateManager.isAllowedApkUrl(
-                "https://raw.githubusercontent.com/dheekerrx-prog/omegames/main/downloads/omegame.apk",
+                "https://raw.githubusercontent.com/omegame0/omegame/main/downloads/omegame.apk",
             ),
         )
         assertTrue(
-            AppUpdateManager.isAllowedApkUrl("https://dheekerrx-prog.github.io/omegames/downloads/omegame.apk"),
+            AppUpdateManager.isAllowedApkUrl("https://omegame0.github.io/omegame/downloads/omegame.apk"),
         )
         assertFalse(
             AppUpdateManager.isAllowedApkUrl("https://omegame.netlify.app/downloads/omegame.apk"),
         )
         assertFalse(
-            AppUpdateManager.isAllowedApkUrl("http://github.com/dheekerrx-prog/omegames/releases/omegame.apk"),
+            AppUpdateManager.isAllowedApkUrl("http://github.com/omegame0/omegame/releases/omegame.apk"),
         )
         assertFalse(
             AppUpdateManager.isAllowedApkUrl("https://evil.example.com/omegame.apk"),
@@ -84,7 +84,7 @@ class UpdateAndRolesTest {
               "assets": [
                 {
                   "name": "omegame-v2.3.apk",
-                  "browser_download_url": "https://github.com/dheekerrx-prog/omegames/releases/download/v2.3/omegame-v2.3.apk"
+                  "browser_download_url": "https://github.com/omegame0/omegame/releases/download/v2.3/omegame-v2.3.apk"
                 }
               ]
             }
