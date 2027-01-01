@@ -58,7 +58,7 @@ object AppUpdateManager {
         "github.com",
         "objects.githubusercontent.com",
         "raw.githubusercontent.com",
-        "omegame.netlify.app",
+        "dheekerrx-prog.github.io",
     )
 
     fun isAllowedApkUrl(url: String): Boolean {
@@ -235,7 +235,7 @@ object AppUpdateManager {
         }
         if (!isAllowedApkUrl(release.apkUrl)) {
             return@withContext Result.failure(
-                IllegalArgumentException("Blocked untrusted APK download host. Use GitHub Releases or omegame.netlify.app."),
+                IllegalArgumentException("Blocked untrusted APK download host. Use GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io."),
             )
         }
         var outFile: File? = null

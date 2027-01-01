@@ -1534,8 +1534,9 @@ class OmegameViewModel(
         }
     }
 
-    private fun postAuthorizedEndpoint(url: String, payload: JSONObject, token: String): Triple<Boolean, Int, String>? =
-        runCatching {
+    private fun postAuthorizedEndpoint(url: String, payload: JSONObject, token: String): Triple<Boolean, Int, String>? {
+        if (url.isBlank()) return null
+        return runCatching {
             val req = Request.Builder()
                 .url(url)
                 .header("Authorization", "Bearer $token")
@@ -1545,6 +1546,7 @@ class OmegameViewModel(
                 Triple(resp.isSuccessful, resp.code, resp.body?.string().orEmpty())
             }
         }.getOrNull()
+    }
 
     fun sendAdminBroadcast(type: String, title: String, message: String, link: String) {
         val role = UserRole.fromProfile(profileState.value)
@@ -1590,7 +1592,7 @@ class OmegameViewModel(
                         "senderRole" to senderRole,
                         "deliveryStatus" to "db_only",
                         "fcmSent" to false,
-                        "fcmError" to "Saved directly to Firestore (Netlify FCM server not reached).",
+                        "fcmError" to "Saved directly to Firestore (FCM push server not configured).",
                         "createdAt" to FieldValue.serverTimestamp(),
                     )
                     val cleanLink = link.trim()
@@ -1598,7 +1600,7 @@ class OmegameViewModel(
                         doc["link"] = cleanLink.take(1000)
                     }
                     firestore.collection("broadcasts").add(doc).await()
-                    _adminStatusMessage.value = "Saved in DB only — FCM NOT sent (Netlify server unreachable; users receive it when opening the app)."
+                    _adminStatusMessage.value = "Saved in DB only — FCM NOT sent (push server not configured; users receive it when opening the app)."
                 }
                 refreshRecentBroadcasts()
             } catch (e: CancellationException) {
@@ -1625,7 +1627,7 @@ class OmegameViewModel(
         }
         val cleanApkUrl = apkUrl.trim()
         if (!AppUpdateManager.isAllowedApkUrl(cleanApkUrl)) {
-            _adminStatusMessage.value = "APK link must use https:// on GitHub Releases, raw.githubusercontent.com, or omegame.netlify.app."
+            _adminStatusMessage.value = "APK link must use https:// on GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io."
             return
         }
         if (_isAdminActionBusy.value) return
@@ -1682,11 +1684,11 @@ class OmegameViewModel(
                         "versionCode" to versionCode,
                         "deliveryStatus" to "db_only",
                         "fcmSent" to false,
-                        "fcmError" to "Saved directly to Firestore (Netlify FCM server not reached).",
+                        "fcmError" to "Saved directly to Firestore (FCM push server not configured).",
                         "createdAt" to FieldValue.serverTimestamp(),
                     )
                     firestore.collection("broadcasts").add(broadcastDoc).await()
-                    _adminStatusMessage.value = "Published v$versionName (#$versionCode) in DB only — FCM NOT sent (Netlify server unreachable)."
+                    _adminStatusMessage.value = "Published v$versionName (#$versionCode) in DB only — FCM NOT sent (push server not configured)."
                 }
                 refreshRecentBroadcasts()
             } catch (e: CancellationException) {
@@ -1799,12 +1801,12 @@ class OmegameViewModel(
                             "senderRole" to "creator",
                             "deliveryStatus" to "db_only",
                             "fcmSent" to false,
-                            "fcmError" to "Saved directly to Firestore (Netlify FCM server not reached).",
+                            "fcmError" to "Saved directly to Firestore (FCM push server not configured).",
                             "createdAt" to FieldValue.serverTimestamp(),
                         )
                         firestore.collection("broadcasts").add(broadcastDoc).await()
                     }
-                    _adminStatusMessage.value = "Published '$cleanTitle' in DB only" + if (notify) " — FCM NOT sent (Netlify server unreachable)." else "."
+                    _adminStatusMessage.value = "Published '$cleanTitle' in DB only" + if (notify) " — FCM NOT sent (push server not configured)." else "."
                     refreshAssetsInternal()
                     if (notify) refreshRecentBroadcasts()
                 } else if (handled) {

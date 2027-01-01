@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Safe dry-run-by-default cleanup utility for trashed/legacy omegame Firestore records.
- * Kept under website/scripts/ (never deployed as a public Netlify function).
+ * Kept under website/scripts/ (run locally — never deployed on GitHub Pages).
  *
  * Usage:
  *   FIREBASE_SERVICE_ACCOUNT_JSON='{"client_email":"...","private_key":"..."}' \

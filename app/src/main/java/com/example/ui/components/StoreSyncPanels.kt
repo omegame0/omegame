@@ -244,9 +244,12 @@ fun SteamLiveSyncCard(
             }
         }
         Spacer(Modifier.height(4.dp))
+        val steamOpenIdUrl = com.example.core.OmegameBackendConfig.STEAM_OPENID_START_ANDROID_URL
         Text(
             text = if (formattedSync.isNotBlank()) {
                 "Connected: $linkedSteamProfile • Last synced $formattedSync"
+            } else if (steamOpenIdUrl.isBlank()) {
+                "Steam OpenID login requires a backend server. Use Steam search or manual add below to track your Steam games."
             } else {
                 "Sign in through Steam (OpenID verified on server) to import your games with GetOwnedGames. No password is ever shared."
             },
@@ -257,8 +260,11 @@ fun SteamLiveSyncCard(
         val context = LocalContext.current
         Button(
             onClick = {
-                openExternalUrl(context, com.example.core.OmegameBackendConfig.STEAM_OPENID_START_ANDROID_URL)
+                if (steamOpenIdUrl.isNotBlank()) {
+                    openExternalUrl(context, steamOpenIdUrl)
+                }
             },
+            enabled = steamOpenIdUrl.isNotBlank(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
@@ -270,7 +276,10 @@ fun SteamLiveSyncCard(
         ) {
             Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Sign in through Steam", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+            Text(
+                if (steamOpenIdUrl.isBlank()) "Steam OpenID Unavailable (No Server)" else "Sign in through Steam",
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+            )
         }
         Spacer(Modifier.height(DsSpace.xs))
         Surface(

@@ -2,6 +2,15 @@
   "use strict";
 
   const STORAGE_KEY = "omegame_pc_web_v2";
+  const DEFAULT_SITE_URL = "https://dheekerrx-prog.github.io/omegames/";
+  const FIREBASE_DEFAULT_PROJECT_ID = "gen-lang-client-0287332820";
+  const FIRESTORE_DATABASE_ID = "ai-studio-android-lootpuls-132a008a-690d-498c-b44f-2a35a0e36cce";
+  const ALLOWED_APK_HOSTS = new Set([
+    "github.com",
+    "objects.githubusercontent.com",
+    "raw.githubusercontent.com",
+    "dheekerrx-prog.github.io",
+  ]);
   const ALLOWED_THEMES = ["mint", "cobalt", "amber", "crimson", "mono"];
   const RATES = {
     USD: { symbol: "$", rate: 1, decimals: 2 },
@@ -85,7 +94,7 @@
       navCreator: "Creator",
       navSettings: "Settings",
       libraryEyebrow: "MY GAME LIBRARY",
-      librarySub: "Search, filter by store, verify Steam via OpenID, or add Epic & PC games manually.",
+      librarySub: "Search, filter by store, sync via Google, or add Epic, Steam & GOG games manually.",
       getApkBtn: "Get Android APK",
       refreshBtn: "Refresh",
       installPcBtn: "Install PC App",
@@ -126,17 +135,17 @@
       settingsDropsTitle: "Drop Feed Defaults",
       settingsDataEyebrow: "DATA",
       settingsDataTitle: "Vault Export & Privacy",
-      settingsPrivacyBody: "No ads, no trackers, zero API keys in the client. Deals, Steam info, and assets are cached server-side and follow each source's attribution rules.",
+      settingsPrivacyBody: "No ads, no trackers, zero API keys in the client. Hosted statically on GitHub Pages with direct public API and Firestore access.",
       tabs: {
         drops: ["omegame Free Drops", "Free games & giveaways across Epic, Steam, GOG & itch.io"],
         assets: ["Free Dev Assets", "Fab biweekly freebies, Unity weekly pack & CC0 assets"],
         explore: ["Explore Deals", "Compare PC game discounts side by side, cheapest store first"],
-        library: ["My Library", "Search, filter by store, link Steam (OpenID), and add Epic games manually"],
+        library: ["My Library", "Search, filter by store, sync via Google & add PC games manually"],
         trending: ["Trending Deals", "Top-rated offers ranked by Steam & Metacritic scores"],
         vault: ["My Vault", "Claimed freebies & saved deals stored privately in your browser"],
         install: ["Install omegame", "Download the Android APK from GitHub Releases or install on PC"],
-        admin: ["Admin Console", "Send FCM push notifications (server-verified ID 0 or ID 1)"],
-        creator: ["Creator Console", "Publish signed APK updates & Fab/Unity asset batches (ID 0)"],
+        admin: ["Admin Console", "Publish DB-only broadcasts via Firestore (ID 0 or ID 1)"],
+        creator: ["Creator Console", "Publish APK updates & Fab/Unity asset batches (ID 0)"],
         settings: ["Settings", "Language, currency, theme & drop feed preferences"],
       },
       viewOnly: "View Only",
@@ -163,7 +172,7 @@
       navCreator: "المطور",
       navSettings: "الإعدادات",
       libraryEyebrow: "مكتبة ألعابي",
-      librarySub: "ابحث وصفِّ حسب المتجر، واربط Steam عبر OpenID، أو أضف ألعاب Epic يدوياً.",
+      librarySub: "ابحث وصفِّ حسب المتجر، أو زامن عبر Google، أو أضف ألعابك يدوياً.",
       getApkBtn: "تحميل تطبيق أندرويد",
       refreshBtn: "تحديث",
       installPcBtn: "تثبيت على الحاسوب",
@@ -204,16 +213,16 @@
       settingsDropsTitle: "تفضيلات قائمة الهدايا",
       settingsDataEyebrow: "البيانات",
       settingsDataTitle: "تصدير الخزنة والخصوصية",
-      settingsPrivacyBody: "بدون إعلانات وبدون تتبع وبدون مفاتيح API داخل الموقع. تُجلب العروض والأصول عبر الخادم مع احترام قواعد النسب لكل مصدر.",
+      settingsPrivacyBody: "بدون إعلانات وبدون تتبع وبدون مفاتيح API داخل الموقع. مستضاف بشكل ثابت على GitHub Pages مع وصول مباشر إلى المصادر العامة و Firestore.",
       tabs: {
         drops: ["هدايا omegame المجانية", "ألعاب مجانية وهدايا عبر Epic و Steam و GOG و itch.io"],
         assets: ["أصول التطوير المجانية", "عروض Fab و Unity وأصول CC0 المجانية دائماً"],
         explore: ["استكشاف العروض", "قارن أسعار الألعاب عبر المتاجر من الأرخص أولاً"],
-        library: ["مكتبتي", "ابحث وصفِّ حسب المتجر واربط Steam وأضف ألعاب Epic يدوياً"],
+        library: ["مكتبتي", "ابحث وصفِّ حسب المتجر وأضف ألعابك يدوياً أو زامنها"],
         trending: ["العروض الرائجة", "أفضل العروض تقييماً حسب Steam و Metacritic"],
         vault: ["خزنتي", "الهدايا المستلمة والعروض المحفوظة محلياً"],
         install: ["تثبيت omegame", "حمّل تطبيق أندرويد APK من GitHub Releases أو ثبّت نسخة الحاسوب"],
-        admin: ["لوحة الإدارة", "إرسال إشعارات FCM (للمعرّف 0 أو 1 فقط عبر الخادم)"],
+        admin: ["لوحة الإدارة", "نشر إشعارات داخل قاعدة البيانات (للمعرّف 0 أو 1 فقط)"],
         creator: ["لوحة المطور", "نشر تحديثات APK وعروض Fab و Unity (للمعرّف 0 فقط)"],
         settings: ["الإعدادات", "اللغة والعملة والمظهر وتفضيلات الهدايا"],
       },
@@ -305,10 +314,48 @@
   function safeHttpsUrl(raw, fallback) {
     try {
       const u = new URL(String(raw || ""));
-      return u.protocol === "https:" ? u.href : fallback;
+      return u.protocol === "https:" && !u.username && !u.password ? u.href : fallback;
     } catch (_) {
       return fallback;
     }
+  }
+
+  function isAllowedApkUrl(raw) {
+    try {
+      const u = new URL(String(raw || "").trim());
+      return u.protocol === "https:" && !u.username && !u.password && ALLOWED_APK_HOSTS.has(u.hostname.toLowerCase());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function getFirebaseProjectId() {
+    try {
+      const rawCfg = localStorage.getItem(FIREBASE_CFG_KEY);
+      if (rawCfg) {
+        const parsed = JSON.parse(rawCfg);
+        if (parsed && typeof parsed.projectId === "string" && parsed.projectId.trim()) {
+          return parsed.projectId.trim();
+        }
+      }
+    } catch (_) {
+      // Fall back to default project ID.
+    }
+    return FIREBASE_DEFAULT_PROJECT_ID;
+  }
+
+  function getFirestoreBaseUrl() {
+    return (
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(getFirebaseProjectId())}` +
+      `/databases/${encodeURIComponent(FIRESTORE_DATABASE_ID)}/documents`
+    );
+  }
+
+  function getFirestoreDocName(relativePath) {
+    return (
+      `projects/${getFirebaseProjectId()}` +
+      `/databases/${FIRESTORE_DATABASE_ID}/documents/${relativePath}`
+    );
   }
 
   function formatPrice(usd) {
@@ -317,12 +364,6 @@
     const info = RATES[state.currency] || RATES.USD;
     const val = num * info.rate;
     return `${info.symbol}${info.decimals === 0 ? Math.round(val) : val.toFixed(info.decimals)}`;
-  }
-
-  function parseWorthUsd(raw) {
-    const clean = String(raw || "").replace(/[^0-9.]/g, "");
-    const n = parseFloat(clean);
-    return Number.isFinite(n) && n > 0 ? n : 0;
   }
 
   function platformGroupsFor(platformsRaw) {
@@ -948,100 +989,241 @@
     });
   }
 
+  const KENNEY_CC0_PACKS = [
+    {
+      id: "kenney_2d",
+      provider: "kenney",
+      title: "Kenney 2D Game Assets (CC0)",
+      imageUrl: "",
+      claimUrl: "https://kenney.nl/assets/category:2D",
+      license: "CC0 1.0 Public Domain",
+      description: "Thousands of free sprites, tilesets, characters, and environments for commercial or personal games.",
+      attribution: "Kenney (CC0)",
+      isAlwaysFree: true,
+    },
+    {
+      id: "kenney_3d",
+      provider: "kenney",
+      title: "Kenney 3D Low-Poly Kits (CC0)",
+      imageUrl: "",
+      claimUrl: "https://kenney.nl/assets/category:3D",
+      license: "CC0 1.0 Public Domain",
+      description: "Modular 3D city, dungeon, racing, platformer, and nature kits ready for any engine.",
+      attribution: "Kenney (CC0)",
+      isAlwaysFree: true,
+    },
+    {
+      id: "kenney_ui",
+      provider: "kenney",
+      title: "Kenney UI & Icons Packs (CC0)",
+      imageUrl: "",
+      claimUrl: "https://kenney.nl/assets/category:UI",
+      license: "CC0 1.0 Public Domain",
+      description: "Clean HUD panels, buttons, controller glyphs, and pixel or vector interface icons.",
+      attribution: "Kenney (CC0)",
+      isAlwaysFree: true,
+    },
+    {
+      id: "kenney_audio",
+      provider: "kenney",
+      title: "Kenney Sound Effects & Audio (CC0)",
+      imageUrl: "",
+      claimUrl: "https://kenney.nl/assets/category:Audio",
+      license: "CC0 1.0 Public Domain",
+      description: "Impact, UI click, sci-fi, RPG, and ambient sound effects in public domain.",
+      attribution: "Kenney (CC0)",
+      isAlwaysFree: true,
+    },
+  ];
+
   async function fetchJsonSafe(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
 
-  async function loadAllDrops() {
-    const activeSources = [];
-    const collected = [];
+  function clampNum(raw, min, max, fallback = 0) {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
 
-    try {
-      const res = await fetchJsonSafe("/.netlify/functions/catalog?source=free-games");
-      const rows = Array.isArray(res?.items) ? res.items : [];
-      if (rows.length > 0) {
-        activeSources.push(res.cached ? "server cache" : "live server");
-        rows.forEach((g) => {
-          collected.push({
-            id: String(g.id || `free_${Math.random().toString(36).slice(2, 8)}`),
-            title: String(g.title || "Free Game"),
-            worthUsd: parseWorthUsd(g.worth),
-            worthLabel: g.worth ? String(g.worth) : "FREE",
-            thumbnail: String(g.thumbnail || ""),
-            description: String(g.description || ""),
-            url: String(g.url || "https://store.epicgames.com/en-US/free-games"),
-            platforms: String(g.platforms || "PC"),
-            endDate: String(g.endDate || "Limited Time"),
-            users: 500,
-            sourceName: String(g.sourceStore || "Store"),
-            dropCategory: String(g.dropCategory || "free_game"),
-          });
+  function normalizeDealTitleKey(title) {
+    return String(title || "")
+      .toLowerCase()
+      .replace(/\b(edition|goty|game of the year|deluxe|standard|complete|definitive|enhanced|remastered)\b/g, "")
+      .replace(/[^\p{L}\p{N}]/gu, "")
+      .trim();
+  }
+
+  function mergeRawDeals(rows) {
+    if (!Array.isArray(rows)) return [];
+    const groups = new Map();
+    for (const d of rows) {
+      const dealId = String(d?.dealID || "").trim();
+      if (!dealId) continue;
+      const steamAppId = d.steamAppID && d.steamAppID !== "0" ? String(d.steamAppID).trim() : "";
+      const title = String(d.title || "Untitled Game").trim();
+      const groupKey = steamAppId ? `steam:${steamAppId}` : `title:${normalizeDealTitleKey(title) || dealId}`;
+      const storeId = String(d.storeID || "1");
+      const storeName = STORE_NAMES[storeId] || "Official Store";
+      const salePrice = clampNum(d.salePrice, 0, 1e6, 0);
+      const normalPrice = clampNum(d.normalPrice, 0, 1e6, salePrice);
+      const savingsPct = clampNum(d.savings, 0, 100, 0);
+      const gameId = String(d.gameID || dealId);
+      const getUrl = `https://www.cheapshark.com/redirect?dealID=${encodeURIComponent(dealId)}`;
+      const offer = { dealId, gameId, storeId, storeName, salePrice, normalPrice, savingsPct, getUrl };
+      const thumb = steamAppId
+        ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${encodeURIComponent(steamAppId)}/library_600x900.jpg`
+        : safeHttpsUrl(d.thumb, "");
+
+      const existing = groups.get(groupKey);
+      if (!existing) {
+        groups.set(groupKey, {
+          gameId,
+          steamAppId,
+          title,
+          thumb,
+          metacritic: clampNum(d.metacriticScore, 0, 100, 0),
+          steamRating: clampNum(d.steamRatingPercent, 0, 100, 0),
+          dealRating: clampNum(d.dealRating, 0, 100, 0),
+          offers: [offer],
         });
+      } else {
+        const idx = existing.offers.findIndex((o) => o.storeId === storeId);
+        if (idx === -1) existing.offers.push(offer);
+        else if (offer.salePrice < existing.offers[idx].salePrice) existing.offers[idx] = offer;
+        if (!existing.thumb && thumb) existing.thumb = thumb;
+        existing.metacritic = Math.max(existing.metacritic, clampNum(d.metacriticScore, 0, 100, 0));
+        existing.steamRating = Math.max(existing.steamRating, clampNum(d.steamRatingPercent, 0, 100, 0));
+        existing.dealRating = Math.max(existing.dealRating, clampNum(d.dealRating, 0, 100, 0));
       }
-    } catch (_) {
-      // Server proxy unreachable — fall back to official portals below
     }
 
-    if (collected.length > 0) {
-      const seen = new Set();
-      allDrops = collected.filter((it) => {
-        const key = it.title.toLowerCase().replace(/[^a-z0-9]/g, "");
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
+    return Array.from(groups.values()).map((g) => {
+      const sortedOffers = g.offers.sort((a, b) => a.salePrice - b.salePrice);
+      const best = sortedOffers[0];
+      return {
+        gameId: g.gameId,
+        dealId: best.dealId,
+        title: g.title,
+        storeName: best.storeName,
+        salePrice: best.salePrice,
+        normalPrice: best.normalPrice,
+        savingsPct: best.savingsPct,
+        lowestPrice: best.salePrice,
+        dealRating: g.dealRating,
+        metacritic: g.metacritic,
+        steamRating: g.steamRating,
+        thumb: g.thumb,
+        dealUrl: best.getUrl,
+        offers: sortedOffers,
+      };
+    });
+  }
+
+  function mapPublicAssetDrops(docs) {
+    if (!Array.isArray(docs)) return [];
+    const nowMs = Date.now();
+    return docs
+      .map((doc) => {
+        const f = doc?.fields || {};
+        const id = String(doc?.name || "").split("/").pop() || "";
+        const provider = f.provider?.stringValue || "fab";
+        const title = f.title?.stringValue || "";
+        const claimUrl = safeHttpsUrl(f.claimUrl?.stringValue, "");
+        const imageUrl = safeHttpsUrl(f.imageUrl?.stringValue, "");
+        const endsAtIso = f.endsAt?.timestampValue || "";
+        const endsAtEpochMs = endsAtIso ? Date.parse(endsAtIso) : 0;
+        if (!title || !claimUrl) return null;
+        if (endsAtEpochMs > 0 && endsAtEpochMs <= nowMs) return null;
+        return {
+          id,
+          provider,
+          title,
+          imageUrl,
+          claimUrl,
+          description: f.description?.stringValue || "",
+          endsAtEpochMs,
+          license: provider === "fab" ? "Fab Standard License" : "Unity Standard EULA",
+          attribution: provider === "fab" ? "Fab" : "Unity Asset Store",
+          isAlwaysFree: false,
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => (a.endsAtEpochMs || 9e15) - (b.endsAtEpochMs || 9e15));
+  }
+
+  async function loadAllDrops() {
+    const collected = [];
+    try {
+      const rows = await fetchJsonSafe("https://www.cheapshark.com/api/1.0/deals?upperPrice=0&pageSize=25");
+      const merged = mergeRawDeals(rows);
+      merged.forEach((d) => {
+        collected.push({
+          id: `free_${d.dealId}`,
+          title: d.title,
+          worthUsd: d.normalPrice > 0 ? d.normalPrice : 0,
+          worthLabel: d.normalPrice > 0 ? `$${d.normalPrice.toFixed(2)}` : "FREE",
+          thumbnail: d.thumb,
+          description: `100% off limited-time deal on ${d.storeName}.`,
+          url: d.dealUrl,
+          platforms: `PC, ${d.storeName}`,
+          endDate: "Limited Time",
+          users: 500,
+          sourceName: d.storeName,
+          dropCategory: "free_game",
+        });
       });
-      document.getElementById("drops-source-status").textContent = `Live from official store deals & itch.io RSS (${activeSources.join(", ")}).`;
-    } else {
-      allDrops = FALLBACK_DROPS;
-      document.getElementById("drops-source-status").textContent = "Showing official store links (Epic Games, GOG, itch.io).";
+    } catch (_) {
+      // Public upstream unreachable or blocked in browser — fall back to official portals below.
     }
+
+    const combined = [...collected, ...FALLBACK_DROPS];
+    const seen = new Set();
+    allDrops = combined.filter((it) => {
+      const key = normalizeDealTitleKey(it.title) || it.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    document.getElementById("drops-source-status").textContent =
+      collected.length > 0
+        ? `Showing ${collected.length} live 100%-off store deals plus official portals (Epic Games, GOG, itch.io).`
+        : "Showing official store portals (Epic Games, GOG, itch.io).";
     renderDrops();
   }
 
   async function loadDeals(isInitialTrending) {
-    const proxyParams = new URLSearchParams({ source: "deals", sortBy: dealFilter.sortBy });
-    if (dealFilter.search.trim()) proxyParams.set("q", dealFilter.search.trim());
-    if (dealFilter.storeId) proxyParams.set("storeId", dealFilter.storeId);
+    const params = new URLSearchParams({
+      pageSize: "60",
+      sortBy: dealFilter.sortBy,
+    });
+    if (dealFilter.search.trim()) params.set("title", dealFilter.search.trim());
+    if (dealFilter.storeId) params.set("storeID", dealFilter.storeId);
 
     const statusEl = document.getElementById("explore-status");
-    statusEl.textContent = "Loading live deals from server cache…";
+    statusEl.textContent = "Loading live PC deals…";
 
     let mapped = [];
-    let sourceLabel = "server cache";
     try {
-      const proxyData = await fetchJsonSafe(`/.netlify/functions/catalog?${proxyParams.toString()}`);
-      if (Array.isArray(proxyData?.items)) {
-        mapped = proxyData.items.map((d) => ({
-          gameId: String(d.id || d.dealId),
-          dealId: String(d.dealId || d.id),
-          title: String(d.title || "Game Deal"),
-          storeName: String(d.sourceStore || d.storeName || STORE_NAMES[String(d.storeId)] || "PC Store"),
-          salePrice: Number(d.salePrice) || 0,
-          normalPrice: Number(d.normalPrice) || 0,
-          savingsPct: Number(d.savingsPct) || 0,
-          lowestPrice: Number.isFinite(Number(d.lowestPrice)) ? Number(d.lowestPrice) : Number(d.salePrice) || 0,
-          dealRating: Number(d.dealRating) || 0,
-          metacritic: Number(d.metacriticScore) || 0,
-          steamRating: Number(d.steamRatingPct) || 0,
-          thumb: String(d.thumb || ""),
-          dealUrl: String(d.url || "https://store.steampowered.com/"),
-          offers: Array.isArray(d.offers) ? d.offers : [],
-        })).filter((d) => !(d.salePrice <= 0.009 && d.normalPrice <= 0.009));
-        sourceLabel = proxyData.cached ? "server cache" : "live server";
-      }
+      const rawRows = await fetchJsonSafe(`https://www.cheapshark.com/api/1.0/deals?${params.toString()}`);
+      mapped = mergeRawDeals(rawRows).filter((d) => !(d.salePrice <= 0.009 && d.normalPrice <= 0.009));
     } catch (_) {
-      statusEl.textContent = "Deals server is temporarily unreachable. Press Refresh to retry.";
+      statusEl.textContent = "Live deals feed is temporarily unreachable. Press Refresh to retry.";
       exploreDeals = [];
       renderExplore();
       return;
     }
 
     exploreDeals = mapped;
-    statusEl.textContent = `Showing ${mapped.length} games (cheapest store first) via ${sourceLabel}.`;
+    statusEl.textContent = `Showing ${mapped.length} games (cheapest store first).`;
     if (isInitialTrending || (!dealFilter.search.trim() && !dealFilter.storeId)) {
-      trendingDeals = [...mapped].sort((a, b) => (b.steamRating * 0.6 + b.dealRating * 4 + b.metacritic * 0.3) - (a.steamRating * 0.6 + a.dealRating * 4 + a.metacritic * 0.3));
+      trendingDeals = [...mapped].sort(
+        (a, b) =>
+          (b.steamRating * 0.6 + b.dealRating * 4 + b.metacritic * 0.3) -
+          (a.steamRating * 0.6 + a.dealRating * 4 + a.metacritic * 0.3)
+      );
       renderTrending();
     }
     renderExplore();
@@ -1160,10 +1342,15 @@
       delBtn.textContent = "Delete";
       delBtn.addEventListener("click", async () => {
         try {
-          await postAuthorizedFunction("/.netlify/functions/creator-assets", {
-            action: "delete",
-            dropId: offer.id,
+          if (!firebaseUser) throw new Error("Sign in with Google on the Settings tab first.");
+          const idToken = await firebaseUser.getIdToken(true);
+          const delRes = await fetch(`${getFirestoreBaseUrl()}/assetDrops/${encodeURIComponent(offer.id)}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${idToken}` },
           });
+          if (!delRes.ok && delRes.status !== 404) {
+            throw new Error(`Firestore rejected delete (HTTP ${delRes.status}).`);
+          }
           showToast("Removed asset offer.");
           loadAssets();
         } catch (err) {
@@ -1239,15 +1426,61 @@
   }
 
   async function loadAssets() {
-    try {
-      const data = await fetchJsonSafe("/.netlify/functions/catalog?source=assets");
-      assetsData = {
-        limitedTime: Array.isArray(data?.limitedTime) ? data.limitedTime : [],
-        alwaysFree: Array.isArray(data?.alwaysFree) ? data.alwaysFree : [],
-      };
-    } catch (_) {
-      assetsData = { limitedTime: [], alwaysFree: assetsData.alwaysFree || [] };
-    }
+    const [dropsRes, phRes, acgRes] = await Promise.allSettled([
+      fetchJsonSafe(`${getFirestoreBaseUrl()}/assetDrops?pageSize=50`),
+      fetchJsonSafe("https://api.polyhaven.com/assets?t=textures"),
+      fetchJsonSafe("https://ambientcg.com/api/v2/full_json?limit=12&include=imageData,displayData&type=Material"),
+    ]);
+
+    const limitedTime =
+      dropsRes.status === "fulfilled" ? mapPublicAssetDrops(dropsRes.value?.documents) : [];
+
+    const polyHaven =
+      phRes.status === "fulfilled" && phRes.value && typeof phRes.value === "object"
+        ? Object.entries(phRes.value)
+            .slice(0, 12)
+            .map(([slug, meta]) => ({
+              id: `ph_${slug}`,
+              provider: "polyhaven",
+              title: String(meta?.name || slug.replace(/_/g, " ")),
+              imageUrl: `https://cdn.polyhaven.com/asset_img/thumbs/${encodeURIComponent(slug)}.png?width=512`,
+              claimUrl: `https://polyhaven.com/a/${encodeURIComponent(slug)}`,
+              license: "CC0 1.0 Public Domain",
+              description: `Free CC0 PBR texture from Poly Haven (${Array.isArray(meta?.categories) ? meta.categories.slice(0, 2).join(", ") : "Texture"}).`,
+              attribution: "Powered by Poly Haven",
+              isAlwaysFree: true,
+            }))
+        : [];
+
+    const ambientCg =
+      acgRes.status === "fulfilled" && Array.isArray(acgRes.value?.foundAssets)
+        ? acgRes.value.foundAssets.map((asset) => {
+            const id = String(asset.assetId || "");
+            const thumbs = asset?.previewImage || {};
+            const thumb =
+              thumbs["512-JPG-242424"] ||
+              thumbs["512-PNG"] ||
+              thumbs["256-JPG-242424"] ||
+              Object.values(thumbs).find((v) => typeof v === "string" && v.startsWith("https://")) ||
+              "";
+            return {
+              id: `acg_${id}`,
+              provider: "ambientcg",
+              title: String(asset?.displayName || id),
+              imageUrl: safeHttpsUrl(thumb, ""),
+              claimUrl: `https://ambientcg.com/view?id=${encodeURIComponent(id)}`,
+              license: "CC0 1.0 Public Domain",
+              description: `Free CC0 material (${String(asset?.dataType || "Material")}) from ambientCG.`,
+              attribution: "ambientCG (CC0)",
+              isAlwaysFree: true,
+            };
+          })
+        : [];
+
+    assetsData = {
+      limitedTime,
+      alwaysFree: [...polyHaven, ...ambientCg, ...KENNEY_CC0_PACKS],
+    };
     renderAssets();
     if (!assetCountdownTimer) {
       assetCountdownTimer = window.setInterval(() => {
@@ -1415,20 +1648,18 @@
     listEl.appendChild(loading);
 
     let results = [];
-    const sourceParam = store === "Steam" ? "steam-search" : "epic-search";
+    const storeIdParam = store === "Steam" ? "&storeID=1" : store === "Epic Games Store" ? "&storeID=25" : store === "GOG" ? "&storeID=7" : "";
     try {
-      const res = await fetchJsonSafe(`/.netlify/functions/catalog?source=${sourceParam}&q=${encodeURIComponent(query)}`);
-      if (Array.isArray(res?.items)) {
-        results = res.items.slice(0, 8).map((it) => ({
-          title: String(it.title || ""),
-          sourceStore: store,
-          priceUsd: Number(it.normalPrice || it.retailUsd || it.priceUsd || it.salePrice || 0),
-          coverUrl: String(it.coverUrl || it.thumb || ""),
-          url: String(it.url || ""),
-        }));
-      }
+      const rawRows = await fetchJsonSafe(`https://www.cheapshark.com/api/1.0/deals?title=${encodeURIComponent(query)}&pageSize=12${storeIdParam}`);
+      results = mergeRawDeals(rawRows).slice(0, 8).map((it) => ({
+        title: it.title,
+        sourceStore: store,
+        priceUsd: it.normalPrice || it.salePrice || 0,
+        coverUrl: it.thumb,
+        url: it.dealUrl,
+      }));
     } catch (_) {
-      // Server proxy unreachable
+      // Upstream unreachable — manual add below still works.
     }
 
     listEl.textContent = "";
@@ -1597,13 +1828,7 @@
     updateWebAuthUi();
     try {
       const idToken = await user.getIdToken(false);
-      const rawCfg = localStorage.getItem(FIREBASE_CFG_KEY);
-      const projectId = (rawCfg ? JSON.parse(rawCfg).projectId : "") || "gen-lang-client-0287332820";
-      const dbId = "ai-studio-android-lootpuls-132a008a-690d-498c-b44f-2a35a0e36cce";
-      const url =
-        `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}` +
-        `/databases/${encodeURIComponent(dbId)}` +
-        `/documents/users/${encodeURIComponent(targetUid)}`;
+      const url = `${getFirestoreBaseUrl()}/users/${encodeURIComponent(targetUid)}`;
       const res = await fetch(url, { headers: { Authorization: `Bearer ${idToken}` } });
       if (!firebaseUser || firebaseUser.uid !== targetUid) return;
       if (res.ok) {
@@ -1658,13 +1883,7 @@
     if (!firebaseUser) return;
     try {
       const idToken = await firebaseUser.getIdToken(false);
-      const rawCfg = localStorage.getItem(FIREBASE_CFG_KEY);
-      const projectId = (rawCfg ? JSON.parse(rawCfg).projectId : "") || "gen-lang-client-0287332820";
-      const dbId = "ai-studio-android-lootpuls-132a008a-690d-498c-b44f-2a35a0e36cce";
-      const url =
-        `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}` +
-        `/databases/${encodeURIComponent(dbId)}` +
-        `/documents/users/${encodeURIComponent(firebaseUser.uid)}/library?pageSize=200`;
+      const url = `${getFirestoreBaseUrl()}/users/${encodeURIComponent(firebaseUser.uid)}/library?pageSize=200`;
       const res = await fetch(url, { headers: { Authorization: `Bearer ${idToken}` } });
       if (!res.ok) return;
       const data = await res.json();
@@ -1716,20 +1935,37 @@
     showToast("Signed out.");
   }
 
-  async function postAuthorizedFunction(endpoint, bodyObj) {
+  async function firestoreCommitWrites(writes) {
     if (!firebaseUser) throw new Error("Please sign in with Google on the Settings tab first.");
     const idToken = await firebaseUser.getIdToken(true);
-    const res = await fetch(endpoint, {
+    const commitUrl = `${getFirestoreBaseUrl()}:commit`;
+    const res = await fetch(commitUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${idToken}`,
       },
-      body: JSON.stringify(bodyObj),
+      body: JSON.stringify({ writes }),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `Server rejected request (HTTP ${res.status}).`);
+    if (!res.ok) {
+      const msg = data?.error?.message || `Firestore rejected request (HTTP ${res.status}).`;
+      throw new Error(msg);
+    }
     return data;
+  }
+
+  function buildFirestoreUpdateWrite(relativePath, fields, serverTimestampFields = []) {
+    return {
+      update: {
+        name: getFirestoreDocName(relativePath),
+        fields,
+      },
+      updateTransforms: serverTimestampFields.map((fieldPath) => ({
+        fieldPath,
+        setToServerValue: "REQUEST_TIME",
+      })),
+    };
   }
 
   async function checkApkAvailability() {
@@ -1923,9 +2159,11 @@
   document.getElementById("settings-clear-vault-btn").addEventListener("click", clearLocalVault);
 
   document.getElementById("copy-site-link-btn").addEventListener("click", () => {
-    const link = "https://omegame.netlify.app/";
+    const link = window.location.protocol.startsWith("http")
+      ? `${window.location.origin}${window.location.pathname}`
+      : DEFAULT_SITE_URL;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(link).then(() => showToast("Copied https://omegame.netlify.app/")).catch(() => {});
+      navigator.clipboard.writeText(link).then(() => showToast(`Copied ${link}`)).catch(() => {});
     }
   });
 
@@ -2029,15 +2267,6 @@
   if (adminGoSignInBtn) adminGoSignInBtn.addEventListener("click", () => switchTab("settings"));
   document.getElementById("creator-go-signin-btn").addEventListener("click", () => switchTab("settings"));
 
-  function formatFcmDeliveryMessage(prefix, res) {
-    const fcm = res && res.fcm;
-    if (fcm && fcm.sent === true) {
-      return `${prefix} & sent to FCM${fcm.messageId ? ` (Message ID: ${fcm.messageId})` : "!"}`;
-    }
-    const reason = (fcm && fcm.reason) ? fcm.reason : "FCM did not return confirmation.";
-    return `${prefix} — saved in DB only, FCM NOT sent: ${reason}`;
-  }
-
   function escapeHtmlSafe(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -2059,12 +2288,7 @@
     if (statusEl) statusEl.textContent = "Loading delivery logs from Firestore…";
     try {
       const idToken = await firebaseUser.getIdToken(false);
-      const rawCfg = localStorage.getItem(FIREBASE_CFG_KEY);
-      const projectId = (rawCfg ? JSON.parse(rawCfg).projectId : "") || "gen-lang-client-0287332820";
-      const dbId = "ai-studio-android-lootpuls-132a008a-690d-498c-b44f-2a35a0e36cce";
-      const base =
-        `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}` +
-        `/databases/${encodeURIComponent(dbId)}/documents`;
+      const base = getFirestoreBaseUrl();
       const res = await fetch(`${base}/broadcasts?pageSize=50`, {
         headers: { Authorization: `Bearer ${idToken}` },
       });
@@ -2173,20 +2397,37 @@
     e.preventDefault();
     const statusEl = document.getElementById("admin-notify-status");
     const submitBtn = document.getElementById("admin-notify-submit-btn");
+    if (!canAccessAdmin()) {
+      statusEl.textContent = "Admin (ID 1) or Creator (ID 0) access required.";
+      return;
+    }
     submitBtn.disabled = true;
-    statusEl.textContent = "Verifying role on server and sending…";
+    statusEl.textContent = "Saving broadcast directly to Firestore…";
     try {
-      const res = await postAuthorizedFunction("/.netlify/functions/admin-notify", {
-        type: document.getElementById("admin-notify-type").value,
-        title: document.getElementById("admin-notify-title").value.trim(),
-        message: document.getElementById("admin-notify-message").value.trim(),
-        link: document.getElementById("admin-notify-link").value.trim() || "",
-      });
-      statusEl.textContent = formatFcmDeliveryMessage(
-        `Saved broadcast ${res.broadcastId} (role: ${res.role})`,
-        res
-      );
-      showToast(res.fcm?.sent ? "Sent to FCM & saved in DB!" : "Saved in DB only — FCM not sent.");
+      const typeVal = document.getElementById("admin-notify-type").value;
+      const type = ["free_game", "new_update", "custom"].includes(typeVal) ? typeVal : "custom";
+      const title = document.getElementById("admin-notify-title").value.trim().slice(0, 120);
+      const message = document.getElementById("admin-notify-message").value.trim().slice(0, 1000);
+      const rawLink = document.getElementById("admin-notify-link").value.trim();
+      const safeLink = rawLink ? safeHttpsUrl(rawLink, "") : "";
+      if (rawLink && !safeLink) throw new Error("Optional link must start with https://.");
+
+      const broadcastId = `${type}_${Date.now()}`;
+      const fields = {
+        type: { stringValue: type },
+        title: { stringValue: title },
+        message: { stringValue: message },
+        senderUid: { stringValue: firebaseUser.uid },
+        senderRole: { stringValue: currentWebRole === "creator" ? "creator" : "admin" },
+        deliveryStatus: { stringValue: "db_only" },
+        fcmSent: { booleanValue: false },
+        fcmError: { stringValue: "Saved from static GitHub Pages — FCM push requires a backend server." },
+      };
+      if (safeLink) fields.link = { stringValue: safeLink.slice(0, 1000) };
+
+      await firestoreCommitWrites([buildFirestoreUpdateWrite(`broadcasts/${broadcastId}`, fields, ["createdAt"])]);
+      statusEl.textContent = `Saved broadcast ${broadcastId} in DB only — FCM push requires a backend server.`;
+      showToast("Broadcast saved in DB (DB only).");
       e.target.reset();
       loadAdminBroadcasts();
     } catch (err) {
@@ -2200,20 +2441,51 @@
     e.preventDefault();
     const statusEl = document.getElementById("creator-publish-status");
     const submitBtn = document.getElementById("creator-publish-submit-btn");
+    if (!canAccessCreator()) {
+      statusEl.textContent = "Creator (ID 0) access required.";
+      return;
+    }
     submitBtn.disabled = true;
-    statusEl.textContent = "Verifying Creator role (ID 0) on server and publishing…";
+    statusEl.textContent = "Publishing release directly to Firestore…";
     try {
-      const res = await postAuthorizedFunction("/.netlify/functions/creator-publish", {
-        versionCode: Number.parseInt(document.getElementById("creator-version-code").value, 10),
-        versionName: document.getElementById("creator-version-name").value.trim(),
-        apkUrl: document.getElementById("creator-apk-url").value.trim(),
-        changelog: document.getElementById("creator-changelog").value.trim(),
-      });
-      statusEl.textContent = formatFcmDeliveryMessage(
-        `Published v${res.versionName} (#${res.versionCode})`,
-        res
-      );
-      showToast(res.fcm?.sent ? `Published v${res.versionName} & sent FCM!` : `Published v${res.versionName} (DB only)`);
+      const versionCode = Number.parseInt(document.getElementById("creator-version-code").value, 10);
+      const versionName = document.getElementById("creator-version-name").value.trim().slice(0, 40);
+      const apkUrl = document.getElementById("creator-apk-url").value.trim();
+      const changelog = (document.getElementById("creator-changelog").value.trim() || `Release ${versionName}`).slice(0, 4000);
+      if (!Number.isInteger(versionCode) || versionCode < 1 || versionCode > 1000000) {
+        throw new Error("versionCode must be an integer between 1 and 1000000.");
+      }
+      if (!isAllowedApkUrl(apkUrl)) {
+        throw new Error("APK URL must use https:// on GitHub Releases, raw.githubusercontent.com, or dheekerrx-prog.github.io.");
+      }
+
+      const releaseFields = {
+        versionCode: { integerValue: String(versionCode) },
+        versionName: { stringValue: versionName },
+        apkUrl: { stringValue: apkUrl },
+        changelog: { stringValue: changelog },
+        publishedBy: { stringValue: firebaseUser.uid },
+      };
+      const broadcastId = `release_${versionCode}_${Date.now()}`;
+      const broadcastFields = {
+        type: { stringValue: "new_update" },
+        title: { stringValue: `omegame v${versionName} is out!`.slice(0, 120) },
+        message: { stringValue: changelog.slice(0, 240) },
+        link: { stringValue: apkUrl.slice(0, 1000) },
+        senderUid: { stringValue: firebaseUser.uid },
+        senderRole: { stringValue: "creator" },
+        versionCode: { integerValue: String(versionCode) },
+        deliveryStatus: { stringValue: "db_only" },
+        fcmSent: { booleanValue: false },
+        fcmError: { stringValue: "Saved from static GitHub Pages — FCM push requires a backend server." },
+      };
+      await firestoreCommitWrites([
+        buildFirestoreUpdateWrite("appReleases/latest", releaseFields, ["publishedAt"]),
+        buildFirestoreUpdateWrite(`appReleases/v_${versionCode}`, releaseFields, ["publishedAt"]),
+        buildFirestoreUpdateWrite(`broadcasts/${broadcastId}`, broadcastFields, ["createdAt"]),
+      ]);
+      statusEl.textContent = `Published v${versionName} (#${versionCode}) to Firestore (DB only — FCM requires a server).`;
+      showToast(`Published v${versionName} (DB only)`);
       loadAdminBroadcasts();
     } catch (err) {
       statusEl.textContent = `Error: ${err.message}`;
@@ -2232,24 +2504,70 @@
       e.preventDefault();
       const statusEl = document.getElementById("creator-asset-status");
       const submitBtn = document.getElementById("creator-asset-submit-btn");
+      if (!canAccessCreator()) {
+        statusEl.textContent = "Creator (ID 0) access required.";
+        return;
+      }
       submitBtn.disabled = true;
-      statusEl.textContent = "Verifying Creator role (ID 0) and publishing asset offer…";
+      statusEl.textContent = "Publishing asset offer directly to Firestore…";
       try {
+        const providerRaw = document.getElementById("creator-asset-provider").value;
+        const provider = providerRaw === "unity" ? "unity" : "fab";
+        const title = document.getElementById("creator-asset-title").value.trim().slice(0, 140);
+        const claimUrl = safeHttpsUrl(document.getElementById("creator-asset-claim-url").value.trim(), "");
+        const rawImage = document.getElementById("creator-asset-image-url").value.trim();
+        const imageUrl = rawImage ? safeHttpsUrl(rawImage, "") : "";
+        const description = document.getElementById("creator-asset-desc").value.trim().slice(0, 600);
         const rawEnd = document.getElementById("creator-asset-ends").value;
-        const endsIso = rawEnd ? new Date(rawEnd + (rawEnd.endsWith("Z") ? "" : "Z")).toISOString() : "";
+        const endsMs = rawEnd ? Date.parse(rawEnd + (rawEnd.endsWith("Z") ? "" : "Z")) : NaN;
         const notify = document.getElementById("creator-asset-notify").checked;
-        const res = await postAuthorizedFunction("/.netlify/functions/creator-assets", {
-          provider: document.getElementById("creator-asset-provider").value,
-          title: document.getElementById("creator-asset-title").value.trim(),
-          claimUrl: document.getElementById("creator-asset-claim-url").value.trim(),
-          imageUrl: document.getElementById("creator-asset-image-url").value.trim(),
-          description: document.getElementById("creator-asset-desc").value.trim(),
-          endsAt: endsIso,
-          notify,
-        });
+
+        if (!title || !claimUrl) throw new Error("Title and valid https:// claim URL are required.");
+        if (rawImage && !imageUrl) throw new Error("Optional preview image URL must start with https://.");
+        if (!Number.isFinite(endsMs) || endsMs <= Date.now()) {
+          throw new Error("End date must be a valid future UTC timestamp.");
+        }
+
+        const endsIso = new Date(endsMs).toISOString();
+        const dropId = `${provider}_${Date.now()}`;
+        const batchId = `${provider}_${new Date().toISOString().slice(0, 10)}`;
+        const assetFields = {
+          provider: { stringValue: provider },
+          title: { stringValue: title },
+          claimUrl: { stringValue: claimUrl.slice(0, 1000) },
+          imageUrl: { stringValue: imageUrl.slice(0, 1000) },
+          description: { stringValue: description },
+          batchId: { stringValue: batchId },
+          endsAt: { timestampValue: endsIso },
+          publishedBy: { stringValue: firebaseUser.uid },
+        };
+        const writes = [buildFirestoreUpdateWrite(`assetDrops/${dropId}`, assetFields, ["publishedAt"])];
+        if (notify) {
+          const providerLabel = provider === "fab" ? "Fab Limited-Time Free" : "Unity Publisher of the Week";
+          const broadcastId = `asset_${Date.now()}`;
+          writes.push(
+            buildFirestoreUpdateWrite(
+              `broadcasts/${broadcastId}`,
+              {
+                type: { stringValue: "free_game" },
+                title: { stringValue: `New ${providerLabel} asset!`.slice(0, 120) },
+                message: { stringValue: `${title} is free until ${endsIso.slice(0, 10)}. Claim it now.`.slice(0, 1000) },
+                link: { stringValue: claimUrl.slice(0, 1000) },
+                senderUid: { stringValue: firebaseUser.uid },
+                senderRole: { stringValue: "creator" },
+                deliveryStatus: { stringValue: "db_only" },
+                fcmSent: { booleanValue: false },
+                fcmError: { stringValue: "Saved from static GitHub Pages — FCM push requires a backend server." },
+              },
+              ["createdAt"]
+            )
+          );
+        }
+
+        await firestoreCommitWrites(writes);
         statusEl.textContent = notify
-          ? formatFcmDeliveryMessage(`Published "${res.title}"`, res)
-          : `Published "${res.title}" (notification skipped).`;
+          ? `Published "${title}" & logged broadcast (DB only — FCM requires a server).`
+          : `Published "${title}" to Firestore.`;
         showToast("Asset offer published!");
         document.getElementById("creator-asset-title").value = "";
         document.getElementById("creator-asset-image-url").value = "";

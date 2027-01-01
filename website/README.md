@@ -1,28 +1,32 @@
-# omegame — PC Web App & Android APK Hub
+# omegame — GitHub Pages Web App & Android APK Hub
 
-Live URL: **`https://omegame.netlify.app/`**
+Expected GitHub Pages URL: **`https://dheekerrx-prog.github.io/omegames/`**
+Repository & Releases: **`https://github.com/dheekerrx-prog/omegames`**
 
-This folder is the **desktop/PC web version of the `omegame` Android app**, built with the exact same matte charcoal Material 3 palette, plus a direct **Android APK download** section and **Install on PC** (PWA) support.
+This folder is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons) designed to be hosted on **GitHub Pages** with zero server config.
 
-## Features
-- **Drops** — Free Gifts card divided into **PC / Mobile / Console**, PC sub-store chips (`Steam`, `Epic`, `GOG`, `Itch.io`, `Amazon`), instant search, **Limited-Time Only** & **Hide Claimed** toggles, sorting (`Top Value`, `Ending Soon`, `Popular`), Mark Owned, and one-tap Share.
-- **Explore** — Live PC game deals merged across Steam, GOG, Humble, Epic, Fanatical, and GreenManGaming, sorted cheapest first with discount and lowest price ever.
-- **Assets** — Fab Limited-Time Free, Unity Publisher of the Week, and always-free CC0 assets from Poly Haven, ambientCG, and Kenney.
-- **Trending** — Top-rated offers ranked by Steam review score, Metacritic, and discount.
-- **Vault** — Local browser wishlist & claimed freebies tracker with **Export JSON** and **Export Markdown** file downloads.
-- **Install** — Direct **Download `omegame.apk`** link (`downloads/omegame.apk`) and browser **Install omegame on PC** button.
-- **5 Matte Accent Themes** — Mint, Cobalt, Amber, Crimson, and Mono (saved locally).
+## What's Inside
+- `index.html` — Main web app shell and SEO metadata
+- `styles.css` — Matte charcoal Material 3 styles (with 5 accent themes & RTL Arabic support)
+- `app.js` — Client logic (Drops, Assets, Explore, Library, Trending, Vault, Settings, and role-gated Firestore Admin/Creator forms)
+- `manifest.webmanifest`, `logo.png`, `robots.txt`, `sitemap.xml` — PWA & search metadata
+- `scripts/cleanup-firestore.mjs` — Local CLI script (dry-run by default) to inspect or remove trashed Firestore documents
+- `tests/qa-edge-cases.test.mjs` — Automated Node test suite for static site checks and security guards
 
-## Adding Your Android APK for Download
-1. Export your Android APK from AI Studio (**Settings / Export**).
-2. Rename the file to **`omegame.apk`**.
-3. Place it at **`website/downloads/omegame.apk`**.
-4. Re-upload the `website/` folder to Netlify.
+## Deploy on GitHub Pages
+1. Push this repository to GitHub (`dheekerrx-prog/omegames`).
+2. Open **Settings → Pages** in your GitHub repository.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions** (uses `.github/workflows/pages.yml` to publish `website/` automatically on every push to `main`).
+4. Wait ~1 minute and open **`https://dheekerrx-prog.github.io/omegames/`**.
 
-The site automatically checks whether `downloads/omegame.apk` is present and displays its file size once uploaded.
+## Android APK Releases
+APKs are hosted directly on **GitHub Releases**, not inside `website/`:
+1. Create a new GitHub Release in `dheekerrx-prog/omegames` (for example tag `1.0.2`).
+2. Attach your signed APK (same signing key, higher `versionCode`).
+3. Update the release download link in `website/index.html` (and publish via the Creator console to update Firestore `appReleases/latest`).
 
-## SEO & Search Ranking (`https://omegame.netlify.app/`)
-`index.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, and `logo.png` (exact Android launcher icon) are all configured for `https://omegame.netlify.app/`.
-1. Add `https://omegame.netlify.app/` in **Google Search Console**, verify ownership, submit `https://omegame.netlify.app/sitemap.xml`, and click **Request Indexing**.
-2. Import into **Bing Webmaster Tools** in one click.
-3. Link `https://omegame.netlify.app/` from your GitHub repo, Reddit posts, and social profiles.
+## Static Hosting Notes (GitHub Pages vs. Backend Server)
+Because GitHub Pages serves static files only:
+- **Public feeds & assets** load directly from browser-reachable public APIs and Firestore (`assetDrops` public read). Any blocked upstream falls back cleanly to official store links.
+- **Admin/Creator consoles** stay hidden unless a Google-authenticated user verifies as Creator (`accountNumber == 0`) or Admin (`accountNumber == 1`) in Firestore. Saves write directly to Firestore (`deliveryStatus: "db_only"`) — **FCM push notifications** require a server holding `FIREBASE_SERVICE_ACCOUNT_JSON`.
+- **Steam OpenID linking** requires a server callback; on GitHub Pages, use search/manual add in the Library tab or the Android app.

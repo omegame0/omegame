@@ -55,6 +55,9 @@ class UpdateAndRolesTest {
             ),
         )
         assertTrue(
+            AppUpdateManager.isAllowedApkUrl("https://dheekerrx-prog.github.io/omegames/downloads/omegame.apk"),
+        )
+        assertFalse(
             AppUpdateManager.isAllowedApkUrl("https://omegame.netlify.app/downloads/omegame.apk"),
         )
         assertFalse(

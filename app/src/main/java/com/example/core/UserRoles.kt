@@ -30,15 +30,15 @@ enum class UserRole(val label: String) {
 }
 
 object OmegameBackendConfig {
-    const val BASE_URL = "https://omegame.netlify.app"
-    const val API_CATALOG_URL = "$BASE_URL/.netlify/functions/catalog"
-    const val STEAM_OPENID_START_ANDROID_URL = "$BASE_URL/.netlify/functions/auth-steam-start?client=android"
-    const val ADMIN_NOTIFY_URL = "$BASE_URL/.netlify/functions/admin-notify"
-    const val CREATOR_PUBLISH_URL = "$BASE_URL/.netlify/functions/creator-publish"
-    const val CREATOR_ASSETS_URL = "$BASE_URL/.netlify/functions/creator-assets"
-    const val GITHUB_REPO_OWNER = ""
-    const val GITHUB_REPO_NAME = ""
-    const val GITHUB_DOWNLOADS_TREE_URL = ""
-    const val GITHUB_RELEASES_API_URL = ""
+    const val BASE_URL = "https://dheekerrx-prog.github.io/omegames"
+    const val API_CATALOG_URL = ""
+    const val STEAM_OPENID_START_ANDROID_URL = ""
+    const val ADMIN_NOTIFY_URL = ""
+    const val CREATOR_PUBLISH_URL = ""
+    const val CREATOR_ASSETS_URL = ""
+    const val GITHUB_REPO_OWNER = "dheekerrx-prog"
+    const val GITHUB_REPO_NAME = "omegames"
+    const val GITHUB_DOWNLOADS_TREE_URL = "https://github.com/dheekerrx-prog/omegames/releases"
+    const val GITHUB_RELEASES_API_URL = "https://api.github.com/repos/dheekerrx-prog/omegames/releases/latest"
     const val GITHUB_DOWNLOADS_API_URL = ""
 }

@@ -796,6 +796,9 @@ class CatalogRepository(
      */
     suspend fun fetchMergedDeals(query: String = "", sortBy: String = "Deal Rating"): Result<List<MergedGameDeal>> =
         withContext(Dispatchers.IO) {
+            if (OmegameBackendConfig.API_CATALOG_URL.isBlank()) {
+                return@withContext Result.success(emptyList())
+            }
             try {
                 val urlBuilder = StringBuilder("${OmegameBackendConfig.API_CATALOG_URL}?source=deals")
                 urlBuilder.append("&sortBy=").append(URLEncoder.encode(sortBy, StandardCharsets.UTF_8.name()))
@@ -859,6 +862,15 @@ class CatalogRepository(
      * - always-free CC0 assets (Poly Haven, ambientCG, Kenney)
      */
     suspend fun fetchAssetsCatalog(): Result<AssetsCatalogResult> = withContext(Dispatchers.IO) {
+        if (OmegameBackendConfig.API_CATALOG_URL.isBlank()) {
+            return@withContext Result.success(
+                AssetsCatalogResult(
+                    limitedTime = emptyList(),
+                    alwaysFree = emptyList(),
+                    polyHavenAttribution = "Powered by Poly Haven (CC0)",
+                ),
+            )
+        }
         try {
             val req = Request.Builder()
                 .url("${OmegameBackendConfig.API_CATALOG_URL}?source=assets")
@@ -929,7 +941,9 @@ class CatalogRepository(
                 val proxySource = if (isEpic) "epic-search" else "steam-search"
                 val encodedQ = URLEncoder.encode(clean, StandardCharsets.UTF_8.name())
                 val proxyUrl = "${OmegameBackendConfig.API_CATALOG_URL}?source=$proxySource&q=$encodedQ"
-                val fromProxy = runCatching {
+                val fromProxy = if (OmegameBackendConfig.API_CATALOG_URL.isBlank()) {
+                    emptyList()
+                } else runCatching {
                     val req = Request.Builder().url(proxyUrl).get().build()
                     NetworkModule.httpClient.newCall(req).execute().use { resp ->
                         if (!resp.isSuccessful) return@use emptyList()
@@ -998,6 +1012,7 @@ class CatalogRepository(
         }
 
     private fun fetchFreeGamesFromServerProxy(now: Long): List<CachedGiveawayEntity> {
+        if (OmegameBackendConfig.API_CATALOG_URL.isBlank()) return emptyList()
         val req = Request.Builder()
             .url("${OmegameBackendConfig.API_CATALOG_URL}?source=free-games")
             .get()
@@ -1047,6 +1062,7 @@ class CatalogRepository(
         upperPrice: Int?,
         now: Long,
     ): List<CachedDealEntity> {
+        if (OmegameBackendConfig.API_CATALOG_URL.isBlank()) return emptyList()
         val urlBuilder = StringBuilder("${OmegameBackendConfig.API_CATALOG_URL}?source=deals")
         urlBuilder.append("&sortBy=").append(URLEncoder.encode(sortBy, StandardCharsets.UTF_8.name()))
         if (query.isNotBlank()) urlBuilder.append("&q=").append(URLEncoder.encode(query, StandardCharsets.UTF_8.name()))

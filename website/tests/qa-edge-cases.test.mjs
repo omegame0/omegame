@@ -1,247 +1,46 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {
-  deliveryFirestoreFields,
-  isAllowedApkUrl,
-  requireAuthorizedJsonPost,
-  resolveAllowedOrigin,
-  resolveDeliveryStatus,
-  roleFromAccountNumber,
-  safeHttpsUrl,
-  verifyFirebaseIdToken,
-} from "../netlify/functions/lib/security.mjs";
-import { handler as steamStartHandler } from "../netlify/functions/auth-steam-start.mjs";
-import {
-  extractSteamId64,
-  handler as steamCallbackHandler,
-} from "../netlify/functions/auth-steam-callback.mjs";
-import {
-  decodeXmlEntities,
-  filterActiveAssetDrops,
-  mergeDealsByGame,
-  normalizeTitleKey,
-  parseItchRssItems,
-} from "../netlify/functions/catalog.mjs";
 
-test("safeHttpsUrl rejects userinfo, non-https, empty, and malformed inputs", () => {
-  assert.equal(safeHttpsUrl(null), null);
-  assert.equal(safeHttpsUrl(undefined), null);
-  assert.equal(safeHttpsUrl("   "), null);
-  assert.equal(safeHttpsUrl("http://omegame.netlify.app/a"), null);
-  assert.equal(safeHttpsUrl("javascript:alert(1)"), null);
-  assert.equal(safeHttpsUrl("data:text/html,<script>alert(1)</script>"), null);
-  assert.equal(safeHttpsUrl("https://user:pass@omegame.netlify.app/a"), null);
-  assert.equal(safeHttpsUrl("https://omegame.netlify.app/downloads"), "https://omegame.netlify.app/downloads");
+const WEBSITE_DIR = new URL("../", import.meta.url);
+const readWeb = (rel) => fs.readFileSync(new URL(rel, WEBSITE_DIR), "utf8");
+
+test("website contains no Netlify config, functions, or netlify.app references", () => {
+  assert.equal(fs.existsSync(new URL("netlify.toml", WEBSITE_DIR)), false);
+  assert.equal(fs.existsSync(new URL("_headers", WEBSITE_DIR)), false);
+  assert.equal(fs.existsSync(new URL("netlify", WEBSITE_DIR)), false);
+  assert.equal(fs.existsSync(new URL("downloads", WEBSITE_DIR)), false);
+
+  for (const file of ["index.html", "app.js", "styles.css", "README.md", "robots.txt", "sitemap.xml", "manifest.webmanifest", "scripts/cleanup-firestore.mjs"]) {
+    const text = readWeb(file);
+    assert.ok(!/\.netlify/i.test(text), `Unexpected .netlify reference in ${file}`);
+    assert.ok(!/netlify\.app/i.test(text), `Unexpected netlify.app reference in ${file}`);
+    assert.ok(!/\bnetlify\b/i.test(text), `Unexpected netlify mention in ${file}`);
+  }
 });
 
-test("isAllowedApkUrl blocks subdomain spoofs and userinfo URLs", () => {
-  assert.equal(isAllowedApkUrl("https://github.com.evil.com/omegame.apk"), false);
-  assert.equal(isAllowedApkUrl("https://evilgithub.com/omegame.apk"), false);
-  assert.equal(isAllowedApkUrl("https://user:pass@github.com/a/b/c.apk"), false);
-  assert.equal(isAllowedApkUrl("https://github.com/a/b/releases/download/v1/omegame.apk"), true);
-});
+test("website SEO, manifest, and APK download links target GitHub Pages & GitHub Releases", () => {
+  const html = readWeb("index.html");
+  const robots = readWeb("robots.txt");
+  const sitemap = readWeb("sitemap.xml");
+  const manifest = JSON.parse(readWeb("manifest.webmanifest"));
+  const workflow = fs.readFileSync(new URL("../../.github/workflows/pages.yml", import.meta.url), "utf8");
 
-test("resolveAllowedOrigin prevents host spoofing", () => {
-  assert.equal(resolveAllowedOrigin("https://evil.example.com"), "https://omegame.netlify.app");
-  assert.equal(resolveAllowedOrigin("https://omegame.netlify.app"), "https://omegame.netlify.app");
-  assert.equal(resolveAllowedOrigin("http://localhost:8888"), "http://localhost:8888");
-  assert.equal(resolveAllowedOrigin("not a url"), "https://omegame.netlify.app");
-});
-
-test("roleFromAccountNumber strictly rejects strings, floats, negatives, NaN, and null", () => {
-  assert.equal(roleFromAccountNumber(0), "creator");
-  assert.equal(roleFromAccountNumber(1), "admin");
-  assert.equal(roleFromAccountNumber("0"), "user");
-  assert.equal(roleFromAccountNumber("1"), "user");
-  assert.equal(roleFromAccountNumber(0.5), "user");
-  assert.equal(roleFromAccountNumber(-1), "user");
-  assert.equal(roleFromAccountNumber(NaN), "user");
-  assert.equal(roleFromAccountNumber(null), "user");
-  assert.equal(roleFromAccountNumber(undefined), "user");
-});
-
-test("verifyFirebaseIdToken rejects missing, malformed, and non-RS256 JWTs", async () => {
-  await assert.rejects(() => verifyFirebaseIdToken(undefined));
-  await assert.rejects(() => verifyFirebaseIdToken("Basic abc"));
-  await assert.rejects(() => verifyFirebaseIdToken("Bearer only.two"));
-  await assert.rejects(() => verifyFirebaseIdToken("Bearer !!!.@@@.###"));
-  const noneHeader = Buffer.from(JSON.stringify({ alg: "none" })).toString("base64url");
-  const payload = Buffer.from(JSON.stringify({ sub: "u1" })).toString("base64url");
-  await assert.rejects(() => verifyFirebaseIdToken(`Bearer ${noneHeader}.${payload}.sig`));
-});
-
-test("auth-steam-start ignores spoofed Host/x-forwarded-host headers", async () => {
-  const res = await steamStartHandler({
-    queryStringParameters: { client: "web" },
-    headers: {
-      "x-forwarded-host": "evil.attacker.example",
-      "x-forwarded-proto": "https",
-    },
-  });
-  assert.equal(res.statusCode, 302);
-  const loc = new URL(res.headers.Location);
-  assert.equal(loc.searchParams.get("openid.realm"), "https://omegame.netlify.app");
-  assert.ok(loc.searchParams.get("openid.return_to").startsWith("https://omegame.netlify.app/"));
-});
-
-test("auth-steam-callback enforces https claimed_id and allowlisted return_to origin", async () => {
-  assert.equal(extractSteamId64("http://steamcommunity.com/openid/id/76561198000000000"), null);
-  assert.equal(extractSteamId64("https://steamcommunity.com/openid/id/12345"), null);
-  assert.equal(extractSteamId64("https://steamcommunity.com/openid/id/76561198000000000"), "76561198000000000");
-
-  const badReturn = await steamCallbackHandler({
-    queryStringParameters: {
-      client: "web",
-      "openid.mode": "id_res",
-      "openid.return_to": "https://evil.example.com/callback",
-    },
-  });
-  assert.equal(badReturn.statusCode, 302);
-  assert.ok(badReturn.headers.Location.includes("status=error"));
-
-  const cancelled = await steamCallbackHandler({
-    queryStringParameters: {
-      client: "android",
-      "openid.mode": "cancel",
-    },
-  });
-  assert.equal(cancelled.statusCode, 302);
-  assert.ok(cancelled.headers.Location.startsWith("omegame://steam-linked?"));
-});
-
-test("mergeDealsByGame handles malformed rows, NaN prices, negative prices, and Unicode titles", () => {
-  const out = mergeDealsByGame(
-    [
-      { dealID: "", title: "Skipped" },
-      {
-        gameID: "1",
-        dealID: "d_bad_price",
-        title: "لعبة مجانية",
-        storeID: "1",
-        salePrice: "not-a-number",
-        normalPrice: -5,
-        savings: 999,
-        metacriticScore: "NaN",
-        steamAppID: "0",
-      },
-      {
-        gameID: "2",
-        dealID: "d_dup_expensive",
-        title: "لعبة مجانية!",
-        storeID: "1",
-        salePrice: "20.00",
-        normalPrice: "40.00",
-        savings: "50",
-        steamAppID: "0",
-      },
-    ],
-    { "1": -10, "2": "NaN" }
-  );
-  assert.equal(out.length, 1);
-  assert.equal(Number.isFinite(out[0].salePrice), true);
-  assert.equal(out[0].salePrice, 0);
-  assert.equal(out[0].lowestPrice, 0);
-  assert.equal(out[0].savingsPct, 100);
-  assert.equal(out[0].metacriticScore, 0);
-  assert.ok(normalizeTitleKey("لعبة مجانية!").length > 0);
-});
-
-test("parseItchRssItems decodes numeric entities, strips XSS tags, and drops http:// links", () => {
-  const xml = `
-    <rss><channel>
-      <item>
-        <title>Hero&#39;s Quest &#x2605;</title>
-        <link>https://dev.itch.io/heros-quest</link>
-        <description><![CDATA[<script>alert(1)</script><img src="http://insecure/img.png" /> A &amp; B &#8217;ok&#8217;]]></description>
-      </item>
-      <item>
-        <title>Insecure Game</title>
-        <link>http://dev.itch.io/bad</link>
-      </item>
-    </channel></rss>
-  `;
-  const items = parseItchRssItems(xml);
-  assert.equal(items.length, 1);
-  assert.equal(items[0].title, "Hero's Quest ★");
-  assert.equal(items[0].thumbnail, "");
-  assert.ok(!items[0].description.includes("<script>"));
-  assert.equal(decodeXmlEntities("&#x1F3AE; &apos;ok&apos;"), "🎮 'ok'");
-});
-
-test("filterActiveAssetDrops handles boundary endsAt===now and rejects non-https URLs", () => {
-  const now = Date.parse("2026-12-30T12:00:00Z");
-  const docs = [
-    {
-      name: "projects/p/databases/d/documents/assetDrops/exact_boundary",
-      fields: {
-        title: { stringValue: "Boundary Pack" },
-        claimUrl: { stringValue: "https://www.fab.com/a" },
-        endsAt: { timestampValue: "2026-12-30T12:00:00Z" },
-      },
-    },
-    {
-      name: "projects/p/databases/d/documents/assetDrops/http_bad",
-      fields: {
-        title: { stringValue: "Bad URL Pack" },
-        claimUrl: { stringValue: "http://www.fab.com/b" },
-        endsAt: { timestampValue: "2027-01-30T12:00:00Z" },
-      },
-    },
-    {
-      name: "projects/p/databases/d/documents/assetDrops/valid_one",
-      fields: {
-        title: { stringValue: "Valid Pack" },
-        claimUrl: { stringValue: "https://www.fab.com/c" },
-        endsAt: { timestampValue: "2026-12-30T12:00:01Z" },
-      },
-    },
-  ];
-  const active = filterActiveAssetDrops(docs, now);
-  assert.equal(active.length, 1);
-  assert.equal(active[0].title, "Valid Pack");
-});
-
-test("deliveryFirestoreFields handles negative or invalid audience counts safely", () => {
-  const ts = "2026-12-30T12:00:00.000Z";
-  assert.equal(resolveDeliveryStatus(null), "fcm_failed");
-  const res = deliveryFirestoreFields(
-    { sent: true, messageId: "m1" },
-    ts,
-    { totalUsers: -5, subscribedUsers: NaN }
-  );
-  assert.equal(res.fields.targetUserCount, undefined);
-  assert.equal(res.fields.subscribedCount, undefined);
-
-  const valid = deliveryFirestoreFields(
-    { sent: true, messageId: "m2" },
-    ts,
-    { totalUsers: 42, subscribedUsers: 39 }
-  );
-  assert.equal(valid.fields.targetUserCount.integerValue, "42");
-  assert.equal(valid.fields.subscribedCount.integerValue, "39");
-});
-
-test("requireAuthorizedJsonPost enforces POST method and rejects missing/invalid Bearer tokens", async () => {
-  const wrongMethod = await requireAuthorizedJsonPost(
-    { httpMethod: "GET", headers: {} },
-    ["admin"],
-    "Denied"
-  );
-  assert.equal(wrongMethod.response.statusCode, 405);
-
-  const missingToken = await requireAuthorizedJsonPost(
-    { httpMethod: "POST", headers: {}, body: "{}" },
-    ["admin", "creator"],
-    "Denied"
-  );
-  assert.equal(missingToken.response.statusCode, 401);
+  assert.ok(html.includes('href="https://dheekerrx-prog.github.io/omegames/"'));
+  assert.ok(html.includes("https://github.com/dheekerrx-prog/omegames/releases/download/1.0.1/omegame_1.0.1.apk"));
+  assert.ok(robots.includes("https://dheekerrx-prog.github.io/omegames/sitemap.xml"));
+  assert.ok(sitemap.includes("https://dheekerrx-prog.github.io/omegames/"));
+  assert.equal(manifest.start_url, "./");
+  assert.equal(manifest.scope, "./");
+  assert.equal(manifest.icons[0].src, "logo.png");
+  assert.ok(workflow.includes('path: "website"'));
+  assert.ok(workflow.includes("actions/deploy-pages@"));
 });
 
 test("website hides Admin/Creator tabs and controls by default with [hidden] CSS enforcement", () => {
-  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const css = fs.readFileSync(new URL("../styles.css", import.meta.url), "utf8");
-  const appJs = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  const html = readWeb("index.html");
+  const css = readWeb("styles.css");
+  const appJs = readWeb("app.js");
 
   const adminButtons = html.match(/<button[^>]*data-tab="admin"[^>]*>/g) || [];
   const creatorButtons = html.match(/<button[^>]*data-tab="creator"[^>]*>/g) || [];
@@ -258,10 +57,29 @@ test("website hides Admin/Creator tabs and controls by default with [hidden] CSS
   assert.ok(appJs.includes("function canAccessCreator()"));
   assert.ok(appJs.includes('if (tabId === "admin" && !canAccessAdmin())'));
   assert.ok(appJs.includes('if (tabId === "creator" && !canAccessCreator())'));
-  // Ensure Google Sign-In card sits inside view-settings so normal users can sign in while Admin tab stays hidden.
+
   const settingsIdx = html.indexOf('id="view-settings"');
   const authCardIdx = html.indexOf('id="web-account-card"');
   assert.ok(settingsIdx !== -1 && authCardIdx > settingsIdx);
+});
+
+test("website app.js uses direct Firestore commit API with db_only status and APK host allowlist", () => {
+  const appJs = readWeb("app.js");
+  assert.ok(appJs.includes("function isAllowedApkUrl(raw)"));
+  assert.ok(appJs.includes('"dheekerrx-prog.github.io"'));
+  assert.ok(appJs.includes("function firestoreCommitWrites(writes)"));
+  assert.ok(appJs.includes('deliveryStatus: { stringValue: "db_only" }'));
+  assert.ok(appJs.includes('setToServerValue: "REQUEST_TIME"'));
+  assert.ok(!appJs.includes("postAuthorizedFunction"));
+  assert.ok(!appJs.includes("formatFcmDeliveryMessage"));
+});
+
+test("website HTML references only existing local assets", () => {
+  const html = readWeb("index.html");
+  for (const asset of ["styles.css", "app.js", "logo.png", "manifest.webmanifest"]) {
+    assert.ok(html.includes(asset), `Expected index.html to reference ${asset}`);
+    assert.equal(fs.existsSync(new URL(asset, WEBSITE_DIR)), true, `Missing local asset: ${asset}`);
+  }
 });
 
 test("firestore.rules prevents clients from self-assigning reserved accountNumber 0 or 1", () => {
@@ -321,5 +139,3 @@ test("cleanup-firestore classifies only expired assetDrops and removed-aggregato
     null
   );
 });
-
-

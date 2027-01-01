@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#0C0F14" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 
-  <link rel="canonical" href="https://omegame.netlify.app/" />
+  <link rel="canonical" href="https://dheekerrx-prog.github.io/omegames/" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -23,15 +23,15 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="omegame — Free Games, Giveaways &amp; Deals (PC Web &amp; Android APK)" />
   <meta property="og:description" content="Same clean omegame experience on PC. Track free games, giveaways, and live deals across PC, Mobile, and Console—and download the ad-free Android APK." />
-  <meta property="og:url" content="https://omegame.netlify.app/" />
-  <meta property="og:image" content="https://omegame.netlify.app/logo.png" />
+  <meta property="og:url" content="https://dheekerrx-prog.github.io/omegames/" />
+  <meta property="og:image" content="https://dheekerrx-prog.github.io/omegames/logo.png" />
   <meta property="og:image:alt" content="omegame — Ad-free Android app and PC web app for free games and giveaways" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="omegame — Free Games, Giveaways &amp; Deals" />
   <meta name="twitter:description" content="Official omegame PC web app &amp; Android APK hub for free games, giveaways, and price deals." />
-  <meta name="twitter:image" content="https://omegame.netlify.app/logo.png" />
+  <meta name="twitter:image" content="https://dheekerrx-prog.github.io/omegames/logo.png" />
 
   <!-- Structured Data for Google & Bing Brand Identity -->
   <script type="application/ld+json">
@@ -40,18 +40,18 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://omegame.netlify.app/#website",
+        "@id": "https://dheekerrx-prog.github.io/omegames/#website",
         "name": "omegame",
         "alternateName": ["Omegame", "omegame App", "omegame APK", "omegame PC"],
-        "url": "https://omegame.netlify.app/",
+        "url": "https://dheekerrx-prog.github.io/omegames/",
         "description": "Official omegame PC web app and Android APK download hub for free games, giveaways, and price deals across PC, Mobile, and Console."
       },
       {
         "@type": "Organization",
-        "@id": "https://omegame.netlify.app/#organization",
+        "@id": "https://dheekerrx-prog.github.io/omegames/#organization",
         "name": "omegame",
-        "url": "https://omegame.netlify.app/",
-        "logo": "https://omegame.netlify.app/logo.png"
+        "url": "https://dheekerrx-prog.github.io/omegames/",
+        "logo": "https://dheekerrx-prog.github.io/omegames/logo.png"
       },
       {
         "@type": "SoftwareApplication",
@@ -73,7 +73,7 @@
             "name": "How do I install the omegame Android APK?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Open the Install tab on omegame.netlify.app, click Download Android APK, allow installation from your browser if Android prompts you, and open omegame."
+              "text": "Open the Install tab on dheekerrx-prog.github.io/omegames, click Download v1.0.1 APK, allow installation from your browser if Android prompts you, and open omegame."
             }
           },
           {
@@ -355,16 +355,16 @@
 
           <div class="library-panels">
             <article class="panel-card">
-              <span class="eyebrow">STEAM ACCOUNT (OPENID)</span>
-              <h2>Sign in through Steam</h2>
+              <span class="eyebrow">STEAM ACCOUNT (STATIC HOSTING NOTE)</span>
+              <h2>Steam Library Import</h2>
               <p class="panel-copy">
-                Verify your Steam account securely on the server using official Steam OpenID, then check owned games via <code>GetOwnedGames</code>. No API keys are stored in the browser.
+                Because this site is hosted statically on GitHub Pages, server-side Steam OpenID verification is unavailable in the browser. Use <strong>Search &amp; Add Games</strong> to track your Steam, Epic, and GOG games locally, or sync through Google Sign-In.
               </p>
               <div class="notice-box">
-                <strong>Private profile?</strong> Open Steam → Profile → Edit Profile → Privacy Settings → set <strong>My profile</strong> to <strong>Public</strong> and <strong>Game details</strong> to <strong>Public</strong>, then sign in again.
+                <strong>Private Steam profile?</strong> If you use a backend server later, set <strong>My profile</strong> and <strong>Game details</strong> to <strong>Public</strong> in Steam Privacy Settings.
               </div>
               <div class="btn-row">
-                <a href="/.netlify/functions/auth-steam-start?client=web" class="btn btn-primary" id="steam-openid-btn">Sign in through Steam</a>
+                <a href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Open Steam Store</a>
                 <button type="button" class="btn btn-ghost btn-small" id="steam-disconnect-btn" hidden>Disconnect</button>
               </div>
               <p class="apk-status-note" id="steam-link-status">Not linked yet.</p>
@@ -503,12 +503,12 @@
               <p>Tap <strong>Download from GitHub Releases</strong>, download the latest <code>.apk</code>, open it from your notifications or Downloads folder, enable “Install unknown apps” when prompted, and tap <strong>Install</strong>. Future updates can be installed directly inside the app.</p>
             </details>
             <details class="faq-item">
-              <summary>Why is the direct APK link optional?</summary>
-              <p>Releases are hosted on GitHub Releases (<code>dheekerrx-prog/omegames</code>) and mirrored in <code>downloads/</code>. Auto-update checks Firestore first, then GitHub Releases, then <code>downloads/version.json</code>.</p>
+              <summary>Where is the Android APK hosted?</summary>
+              <p>Official releases are hosted directly on GitHub Releases (<code>dheekerrx-prog/omegames</code>). In-app updates check Firestore <code>appReleases/latest</code> first, then GitHub Releases.</p>
             </details>
             <details class="faq-item">
               <summary>Where do omegame free games, deals, and assets come from?</summary>
-              <p>omegame caches PC game deals on our server alongside official Steam app data, Epic Games promotions, itch.io free games RSS, GOG giveaways, Creator-published Fab &amp; Unity offers, and CC0 assets from Poly Haven, ambientCG, and Kenney.</p>
+              <p>omegame loads public PC game deals, official store portals (Epic Games, Steam, GOG, itch.io), Creator-published Fab &amp; Unity offers from Firestore, and CC0 assets from Poly Haven, ambientCG, and Kenney.</p>
             </details>
           </article>
         </section>
@@ -529,9 +529,9 @@
           <div id="admin-controls-wrap" hidden>
             <div class="panel-card">
               <span class="eyebrow">ADMIN CONSOLE · ID 0 OR ID 1</span>
-              <h2>Send Push Notification (FCM)</h2>
+              <h2>Publish Broadcast Notification (DB Only)</h2>
               <p class="panel-copy">
-                Broadcasts a Firebase Cloud Messaging notification to all subscribed omegame Android users (topic <code>omegame_all</code>) and logs it in Firestore <code>broadcasts</code>.
+                Saves a broadcast directly to Firestore <code>broadcasts</code> using your verified Admin/Creator Google session. Users see it inside the app; sending background FCM pushes requires a backend server.
               </p>
               <form id="admin-notify-form" class="form-stack">
                 <label class="form-label">
@@ -570,7 +570,7 @@
                 <button type="button" id="admin-refresh-broadcasts-btn" class="btn btn-secondary">Refresh</button>
               </div>
               <p class="panel-copy">
-                Shows whether Google FCM accepted each broadcast (Message ID), whether it was saved DB-only (missing <code>FIREBASE_SERVICE_ACCOUNT_JSON</code>), or failed — plus how many user devices confirmed receipt.
+                Shows whether each broadcast was delivered via FCM (Message ID), saved DB-only (static GitHub Pages cannot send FCM pushes), or failed — plus how many user devices confirmed receipt.
               </p>
               <p class="status-line" id="admin-broadcasts-status"></p>
               <div id="admin-broadcasts-list" class="form-stack"></div>
@@ -596,10 +596,10 @@
             <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
             <h2>Publish Android APK Update</h2>
             <p class="panel-copy">
-              Upload your signed APK to GitHub Releases (using the <strong>same signing key</strong> and a higher <code>versionCode</code>), then paste your release link and publish here. Publishing updates Firestore <code>appReleases/latest</code> and notifies all users via FCM.
+              Upload your signed APK to GitHub Releases (using the <strong>same signing key</strong> and a higher <code>versionCode</code>), then paste your release link and publish here. Publishing updates Firestore <code>appReleases/latest</code> and logs a broadcast entry for users.
             </p>
             <div class="notice-box" style="margin-bottom:14px;">
-              <strong>Access check:</strong> Only <strong>Creator (ID 0)</strong> can publish. Role is verified server-side from your Firebase Google Sign-In session on the <strong>Settings</strong> tab.
+              <strong>Access check:</strong> Only <strong>Creator (ID 0)</strong> can publish. Firestore security rules enforce your role directly on your Firebase Google Sign-In token.
             </div>
             <form id="creator-publish-form" class="form-stack">
               <div class="form-row-2">
@@ -613,15 +613,15 @@
                 </label>
               </div>
               <label class="form-label">
-                <span>APK Download Link (HTTPS GitHub Releases or omegame.netlify.app)</span>
-                <input type="url" id="creator-apk-url" class="search-input" placeholder="https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1.0.2/omegame.apk" required />
+                <span>APK Download Link (HTTPS GitHub Releases or dheekerrx-prog.github.io)</span>
+                <input type="url" id="creator-apk-url" class="search-input" placeholder="https://github.com/dheekerrx-prog/omegames/releases/download/1.0.2/omegame_1.0.2.apk" required />
               </label>
               <label class="form-label">
                 <span>Changelog</span>
                 <textarea id="creator-changelog" class="form-textarea" rows="4" maxlength="4000" placeholder="- Added Steam OpenID linking&#10;- Added dedicated Library page&#10;- Bug fixes &amp; speed improvements"></textarea>
               </label>
               <div class="btn-row">
-                <button type="submit" id="creator-publish-submit-btn" class="btn btn-primary">Publish Update &amp; Notify All Users</button>
+                <button type="submit" id="creator-publish-submit-btn" class="btn btn-primary">Publish Update to Firestore</button>
               </div>
               <p class="status-line" id="creator-publish-status"></p>
             </form>
@@ -631,7 +631,7 @@
             <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
             <h2>Manage Fab &amp; Unity Free Asset Offers</h2>
             <p class="panel-copy">
-              Fab and Unity terms forbid automated scraping. Publish each rotating batch here with a valid future end date — expired offers are hidden automatically, and publishing notifies all users via FCM.
+              Fab and Unity terms forbid automated scraping. Publish each rotating batch directly to Firestore with a valid future end date — expired offers are hidden automatically.
             </p>
             <form id="creator-asset-form" class="form-stack">
               <div class="form-row-2">
@@ -665,8 +665,8 @@
               </label>
               <label class="settings-row">
                 <span>
-                  <strong>Notify all users (FCM)</strong>
-                  <small>Send push notification when this batch is published</small>
+                  <strong>Log in-app broadcast entry</strong>
+                  <small>Saves a DB-only broadcast (FCM push requires a server)</small>
                 </span>
                 <input type="checkbox" id="creator-asset-notify" checked />
               </label>
@@ -768,7 +768,7 @@
           <article class="panel-card">
             <span class="eyebrow" data-i18n="settingsDataEyebrow">DATA</span>
             <h2 data-i18n="settingsDataTitle">Vault Export &amp; Privacy</h2>
-            <p class="panel-copy" data-i18n="settingsPrivacyBody">No ads, no trackers, zero API keys in the client. Deals and assets are cached server-side and respect every source's attribution rules.</p>
+            <p class="panel-copy" data-i18n="settingsPrivacyBody">No ads, no trackers, zero API keys in the client. Hosted statically on GitHub Pages with direct public API and Firestore access.</p>
             <div class="btn-row">
               <button type="button" id="settings-export-json-btn" class="btn btn-primary btn-small" data-i18n="exportJsonBtn">Export JSON</button>
               <button type="button" id="settings-export-md-btn" class="btn btn-secondary btn-small" data-i18n="exportMdBtn">Export Markdown</button>

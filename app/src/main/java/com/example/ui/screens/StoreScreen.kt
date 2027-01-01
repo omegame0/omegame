@@ -485,7 +485,7 @@ fun StoreScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             OutlinedButton(
-                                onClick = { openExternalUrl(context, "https://omegame.netlify.app/") },
+                                onClick = { openExternalUrl(context, com.example.core.OmegameBackendConfig.BASE_URL) },
                                 shape = RoundedCornerShape(DsRadius.md),
                                 modifier = Modifier
                                     .fillMaxWidth()
