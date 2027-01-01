@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">omegame</string>
+    <string name="attribution_sources">عروض مجانية من Epic Games و Steam و GOG و itch.io</string>
+    <string name="attribution_direct_stores">روابط مباشرة إلى متاجر الألعاب والأصول الرسمية</string>
+    <string name="attribution_assets">الأصول من Fab و Unity و Poly Haven و ambientCG و Kenney</string>
+</resources>

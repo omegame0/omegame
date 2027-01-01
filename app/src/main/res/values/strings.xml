@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">omegame</string>
+    <string name="attribution_sources">Free offers from Epic Games, Steam, GOG &amp; itch.io</string>
+    <string name="attribution_direct_stores">Direct links to official PC, console &amp; asset stores</string>
+    <string name="attribution_assets">Assets from Fab, Unity, Poly Haven, ambientCG &amp; Kenney</string>
+</resources>

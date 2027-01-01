@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>omegame — Free Games, Giveaways &amp; Deals (PC Web &amp; Android APK)</title>
+  <meta name="description" content="Official omegame web app for PC and Android APK download. Track free games, limited-time giveaways, and live Steam/Epic/GOG price deals across PC, Mobile, and Console with zero ads." />
+  <meta name="keywords" content="omegame, omegame apk, omegame pc, free games, game giveaways, PC free games, mobile free games, console free games, game deals tracker, Steam deals, Epic Games free games" />
+  <meta name="author" content="omegame" />
+  <meta name="application-name" content="omegame" />
+  <meta name="apple-mobile-web-app-title" content="omegame" />
+  <meta name="theme-color" content="#0C0F14" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+  <link rel="canonical" href="https://omegame.netlify.app/" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph / Social Search Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="omegame" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="omegame — Free Games, Giveaways &amp; Deals (PC Web &amp; Android APK)" />
+  <meta property="og:description" content="Same clean omegame experience on PC. Track free games, giveaways, and live deals across PC, Mobile, and Console—and download the ad-free Android APK." />
+  <meta property="og:url" content="https://omegame.netlify.app/" />
+  <meta property="og:image" content="https://omegame.netlify.app/logo.png" />
+  <meta property="og:image:alt" content="omegame — Ad-free Android app and PC web app for free games and giveaways" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="omegame — Free Games, Giveaways &amp; Deals" />
+  <meta name="twitter:description" content="Official omegame PC web app &amp; Android APK hub for free games, giveaways, and price deals." />
+  <meta name="twitter:image" content="https://omegame.netlify.app/logo.png" />
+
+  <!-- Structured Data for Google & Bing Brand Identity -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://omegame.netlify.app/#website",
+        "name": "omegame",
+        "alternateName": ["Omegame", "omegame App", "omegame APK", "omegame PC"],
+        "url": "https://omegame.netlify.app/",
+        "description": "Official omegame PC web app and Android APK download hub for free games, giveaways, and price deals across PC, Mobile, and Console."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://omegame.netlify.app/#organization",
+        "name": "omegame",
+        "url": "https://omegame.netlify.app/",
+        "logo": "https://omegame.netlify.app/logo.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "omegame",
+        "operatingSystem": "Android, Web, Windows, macOS, Linux",
+        "applicationCategory": "GameApplication",
+        "description": "Ad-free game drop and deal tracker for PC, Mobile, and Console with live freebies, wishlist alerts, and JSON/Markdown vault export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I install the omegame Android APK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the Install tab on omegame.netlify.app, click Download Android APK, allow installation from your browser if Android prompts you, and open omegame."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use omegame on PC without installing an emulator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. This website runs the same omegame Drops, Explore, Trending, and Vault experience directly in any PC browser and can be installed as a desktop web app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms and sources does omegame track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "omegame tracks free games, giveaways, and game development assets across PC (Steam, Epic Games Store, GOG, itch.io), Mobile, Console, Fab, Unity Asset Store, Poly Haven, ambientCG, and Kenney."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!--
+    GOOGLE SEARCH CONSOLE VERIFICATION (Optional — paste your real code after adding your domain):
+    <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />
+  -->
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-accent="mint">
+  <div class="app-shell">
+    <!-- Desktop Left Navigation Rail (Mirrors Android MainApp Tabs) -->
+    <aside class="nav-rail" aria-label="Main navigation">
+      <div class="rail-brand">
+        <img src="logo.png" alt="omegame logo" class="rail-logo" width="34" height="34" />
+        <div>
+          <strong class="brand-name">omegame</strong>
+          <span class="brand-sub">PC &amp; Android</span>
+        </div>
+      </div>
+
+      <nav class="rail-nav">
+        <button type="button" class="nav-btn is-active" data-tab="drops" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+          <span data-i18n="navDrops">Drops</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="assets">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/></svg>
+          <span data-i18n="navAssets">Assets</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="explore">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5 7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z"/></svg>
+          <span data-i18n="navExplore">Explore</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="library">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+          <span data-i18n="navLibrary">Library</span>
+          <span class="nav-count" id="library-nav-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="trending">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6 2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/></svg>
+          <span data-i18n="navTrending">Trending</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="vault">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15-5-2.18L7 18V5h10v13z"/></svg>
+          <span data-i18n="navVault">Vault</span>
+          <span class="nav-count" id="vault-nav-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="install">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          <span data-i18n="navInstall">Install</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="admin" data-role-gate="admin" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span data-i18n="navAdmin">Admin</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="creator" data-role-gate="creator" hidden>
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+          <span data-i18n="navCreator">Creator</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          <span data-i18n="navSettings">Settings</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="accent-picker" role="group" aria-label="Accent color theme">
+          <button type="button" class="swatch swatch-mint is-active" data-theme="mint" aria-label="Mint theme" title="Mint"></button>
+          <button type="button" class="swatch swatch-cobalt" data-theme="cobalt" aria-label="Cobalt theme" title="Cobalt"></button>
+          <button type="button" class="swatch swatch-amber" data-theme="amber" aria-label="Amber theme" title="Amber"></button>
+          <button type="button" class="swatch swatch-crimson" data-theme="crimson" aria-label="Crimson theme" title="Crimson"></button>
+          <button type="button" class="swatch swatch-mono" data-theme="mono" aria-label="Mono theme" title="Mono"></button>
+        </div>
+        <button type="button" class="btn btn-primary btn-block btn-small" id="rail-apk-btn" data-i18n="getApkBtn">Get Android APK</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbar-title">omegame Free Drops</h1>
+          <p class="page-subtitle" id="topbar-subtitle">Free games &amp; giveaways across PC, Mobile, and Console</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="currency-select" class="select-compact" aria-label="Currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+          <button type="button" id="refresh-all-btn" class="btn btn-secondary btn-small" data-i18n="refreshBtn">Refresh</button>
+          <button type="button" id="header-install-pwa-btn" class="btn btn-ghost btn-small" data-i18n="installPcBtn" hidden>Install PC App</button>
+          <a href="https://github.com/dheekerrx-prog/omegames/releases/download/1.0.1/omegame_1.0.1.apk" target="_blank" rel="noopener noreferrer" id="topbar-apk-link" class="btn btn-primary btn-small" data-i18n="downloadApkBtn">Download APK</a>
+        </div>
+      </header>
+
+      <main class="view-container">
+        <!-- ================= DROPS TAB ================= -->
+        <section class="tab-view is-active" id="view-drops" data-view="drops">
+          <!-- Free Gifts Summary Card (Matches Android FreeGiftsSummaryCard) -->
+          <div class="summary-card" id="free-gifts-card">
+            <div class="summary-header">
+              <div>
+                <span class="eyebrow" data-i18n="freeGiftsEyebrow">FREE GIFTS</span>
+                <h2 class="summary-title" id="gifts-summary-counts">Loading active drops…</h2>
+                <p class="summary-sub" id="drops-source-status">Checking live sources…</p>
+              </div>
+              <div class="value-badge" id="gifts-total-value">$0.00</div>
+            </div>
+            <div class="platform-tiles">
+              <button type="button" class="platform-tile" data-platform-tile="pc">
+                <strong id="tile-pc-count">0</strong>
+                <span data-i18n="platformPc">PC</span>
+              </button>
+              <button type="button" class="platform-tile" data-platform-tile="mobile">
+                <strong id="tile-mobile-count">0</strong>
+                <span data-i18n="platformMobile">Mobile</span>
+              </button>
+              <button type="button" class="platform-tile" data-platform-tile="console">
+                <strong id="tile-console-count">0</strong>
+                <span data-i18n="platformConsole">Console</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter & Search Controls (Matches Android Power-User Controls) -->
+          <div class="controls-card">
+            <div class="search-row">
+              <input type="search" id="drop-search-input" class="search-input" placeholder="Search free games, stores, or giveaway keys…" data-i18n-placeholder="dropSearchPlaceholder" aria-label="Search drops" />
+              <button type="button" id="clear-drop-search-btn" class="btn btn-ghost btn-small" data-i18n="clearBtn">Clear</button>
+            </div>
+
+            <div class="chip-row" aria-label="Platform filters">
+              <button type="button" class="chip is-selected" data-drop-platform="all" data-i18n="allPlatforms">All Platforms</button>
+              <button type="button" class="chip" data-drop-platform="pc" data-i18n="platformPc">PC</button>
+              <button type="button" class="chip" data-drop-platform="mobile" data-i18n="platformMobile">Mobile</button>
+              <button type="button" class="chip" data-drop-platform="console" data-i18n="platformConsole">Console</button>
+              <span class="chip-divider" aria-hidden="true"></span>
+              <button type="button" class="chip chip-sub" data-drop-type="all" data-i18n="allGifts">All Gifts</button>
+              <button type="button" class="chip chip-sub" data-drop-type="free_game" data-i18n="freeGamesChip">Free Games</button>
+              <button type="button" class="chip chip-sub" data-drop-type="giveaway" data-i18n="giveawaysChip">Giveaways</button>
+            </div>
+
+            <div class="chip-row" id="pc-store-row" aria-label="PC store filters">
+              <button type="button" class="chip chip-sub" data-drop-store="steam">Steam</button>
+              <button type="button" class="chip chip-sub" data-drop-store="epic">Epic</button>
+              <button type="button" class="chip chip-sub" data-drop-store="gog">GOG</button>
+              <button type="button" class="chip chip-sub" data-drop-store="itch">Itch.io</button>
+              <button type="button" class="chip chip-sub" data-drop-store="amazon">Amazon</button>
+              <span class="chip-divider" aria-hidden="true"></span>
+              <button type="button" class="chip chip-toggle" id="toggle-limited-btn" data-i18n="limitedOnlyBtn">Limited-Time Only</button>
+              <button type="button" class="chip chip-toggle" id="toggle-hide-claimed-btn" data-i18n="hideClaimedBtn">Hide Claimed</button>
+              <select id="drop-sort-select" class="select-compact" aria-label="Sort drops">
+                <option value="value" data-i18n="sortValue">Sort: Top Value</option>
+                <option value="ending" data-i18n="sortEnding">Sort: Ending Soon</option>
+                <option value="popular" data-i18n="sortPopular">Sort: Popular</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Official Giveaway Portals -->
+          <div class="portal-links-row" id="drops-portals-row">
+            <a href="https://www.gog.com/#giveaway" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">GOG Giveaways</a>
+            <a href="https://itch.io/games/free" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">itch.io Free Games</a>
+            <a href="https://store.epicgames.com/en-US/free-games" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">Epic Weekly Free</a>
+          </div>
+
+          <!-- Platform-Divided Feed -->
+          <div id="drops-sections"></div>
+        </section>
+
+        <!-- ================= ASSETS TAB ================= -->
+        <section class="tab-view" id="view-assets" data-view="assets">
+          <div class="summary-card">
+            <div class="summary-header">
+              <div>
+                <span class="eyebrow">GAME DEV ASSETS</span>
+                <h2 class="summary-title">Fab Freebies, Unity Weekly &amp; CC0 Packs</h2>
+                <p class="summary-sub">Expired offers are hidden automatically. Claim directly from the official creator or store page.</p>
+              </div>
+              <button type="button" id="assets-refresh-btn" class="btn btn-secondary btn-small">Refresh Assets</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h3 class="section-header-title">Fab Limited-Time Free</h3>
+            <a href="https://www.fab.com/limited-time-free" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">Open Fab</a>
+          </div>
+          <div class="cards-grid" id="assets-fab-grid"></div>
+
+          <div class="section-header">
+            <h3 class="section-header-title">Unity Publisher of the Week</h3>
+            <a href="https://assetstore.unity.com/publisher-of-the-week" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-small">Open Unity Store</a>
+          </div>
+          <div class="cards-grid" id="assets-unity-grid"></div>
+
+          <div class="section-header">
+            <h3 class="section-header-title">Always-Free CC0 Assets</h3>
+          </div>
+          <div class="controls-card">
+            <div class="chip-row" aria-label="CC0 asset providers">
+              <button type="button" class="chip is-selected" data-asset-filter="all">All</button>
+              <button type="button" class="chip" data-asset-filter="polyhaven">Poly Haven</button>
+              <button type="button" class="chip" data-asset-filter="ambientcg">ambientCG</button>
+              <button type="button" class="chip" data-asset-filter="kenney">Kenney</button>
+            </div>
+            <div class="asset-attribution-bar">
+              <span><strong>Powered by <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">Poly Haven</a></strong> (CC0) • ambientCG (CC0 1.0) • Kenney (CC0 1.0)</span>
+            </div>
+          </div>
+          <div class="cards-grid" id="assets-cc0-grid"></div>
+        </section>
+
+        <!-- ================= EXPLORE TAB ================= -->
+        <section class="tab-view" id="view-explore" data-view="explore">
+          <div class="controls-card">
+            <div class="search-row">
+              <input type="search" id="deal-search-input" class="search-input" placeholder="Search PC deals (e.g. Hades, Cyberpunk, Witcher)…" data-i18n-placeholder="dealSearchPlaceholder" aria-label="Search game deals" />
+              <button type="button" id="deal-search-btn" class="btn btn-primary btn-small" data-i18n="searchBtn">Search</button>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="chip is-selected" data-deal-store="" data-i18n="allStores">All Stores</button>
+              <button type="button" class="chip" data-deal-store="1">Steam</button>
+              <button type="button" class="chip" data-deal-store="7">GOG</button>
+              <button type="button" class="chip" data-deal-store="11">Humble</button>
+              <button type="button" class="chip" data-deal-store="25">Epic</button>
+              <button type="button" class="chip" data-deal-store="15">Fanatical</button>
+              <button type="button" class="chip" data-deal-store="3">GreenManGaming</button>
+              <select id="deal-sort-select" class="select-compact" aria-label="Sort deals">
+                <option value="Deal Rating">Sort: Deal Rating</option>
+                <option value="Savings">Sort: Highest Savings</option>
+                <option value="Price">Sort: Lowest Price</option>
+                <option value="Metacritic">Sort: Metacritic</option>
+              </select>
+            </div>
+          </div>
+          <p class="status-line" id="explore-status">Loading live deals from server cache…</p>
+          <div class="cards-grid" id="explore-grid"></div>
+        </section>
+
+        <!-- ================= LIBRARY TAB ================= -->
+        <section class="tab-view" id="view-library" data-view="library">
+          <div class="summary-card">
+            <div class="summary-header">
+              <div>
+                <span class="eyebrow" data-i18n="libraryEyebrow">MY GAME LIBRARY</span>
+                <h2 class="summary-title" id="library-summary-title">0 games in your library</h2>
+                <p class="summary-sub" data-i18n="librarySub">Search, filter by store, verify Steam via OpenID, or add Epic &amp; PC games manually.</p>
+              </div>
+              <div class="value-badge" id="library-total-value">$0.00 value</div>
+            </div>
+          </div>
+
+          <div class="status-banner" id="steam-callback-banner" hidden></div>
+
+          <div class="library-panels">
+            <article class="panel-card">
+              <span class="eyebrow">STEAM ACCOUNT (OPENID)</span>
+              <h2>Sign in through Steam</h2>
+              <p class="panel-copy">
+                Verify your Steam account securely on the server using official Steam OpenID, then check owned games via <code>GetOwnedGames</code>. No API keys are stored in the browser.
+              </p>
+              <div class="notice-box">
+                <strong>Private profile?</strong> Open Steam → Profile → Edit Profile → Privacy Settings → set <strong>My profile</strong> to <strong>Public</strong> and <strong>Game details</strong> to <strong>Public</strong>, then sign in again.
+              </div>
+              <div class="btn-row">
+                <a href="/.netlify/functions/auth-steam-start?client=web" class="btn btn-primary" id="steam-openid-btn">Sign in through Steam</a>
+                <button type="button" class="btn btn-ghost btn-small" id="steam-disconnect-btn" hidden>Disconnect</button>
+              </div>
+              <p class="apk-status-note" id="steam-link-status">Not linked yet.</p>
+            </article>
+
+            <article class="panel-card">
+              <span class="eyebrow">SYNCED FROM APP · MANUAL ADD</span>
+              <h2>Search &amp; Add Games</h2>
+              <p class="panel-copy">
+                Sign in with Google on the Settings tab to view Epic games synced from your Android app (game list only — tokens never leave your phone), or search and add games manually below.
+              </p>
+              <div class="search-row">
+                <input type="search" id="lib-add-search-input" class="search-input" placeholder="Search game title (e.g. Alan Wake 2, Hades)…" aria-label="Search game to add" />
+                <select id="lib-add-store-select" class="select-compact" aria-label="Target store">
+                  <option value="Epic Games Store">Epic Games</option>
+                  <option value="Steam">Steam</option>
+                  <option value="GOG">GOG</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button type="button" id="lib-add-search-btn" class="btn btn-primary btn-small">Find</button>
+              </div>
+              <div id="lib-add-results" class="search-results-list"></div>
+              <form id="lib-manual-form" class="manual-add-row">
+                <input type="text" id="lib-manual-title" class="search-input" placeholder="Or type any game title manually…" required />
+                <input type="number" id="lib-manual-price" class="search-input price-input" placeholder="USD" min="0" step="0.01" />
+                <button type="submit" class="btn btn-secondary btn-small">+ Add</button>
+              </form>
+            </article>
+          </div>
+
+          <div class="controls-card">
+            <div class="search-row">
+              <input type="search" id="library-search-input" class="search-input" placeholder="Filter your library by title or store…" aria-label="Filter library" />
+              <button type="button" id="clear-library-search-btn" class="btn btn-ghost btn-small">Clear</button>
+            </div>
+            <div class="chip-row" id="library-store-chips" aria-label="Library store filters">
+              <button type="button" class="chip is-selected" data-lib-store="all">All Stores</button>
+              <button type="button" class="chip" data-lib-store="Steam">Steam</button>
+              <button type="button" class="chip" data-lib-store="Epic Games Store">Epic Games</button>
+              <button type="button" class="chip" data-lib-store="GOG">GOG</button>
+              <button type="button" class="chip" data-lib-store="Other">Other</button>
+            </div>
+          </div>
+
+          <div class="cover-grid" id="library-grid"></div>
+        </section>
+
+        <!-- ================= TRENDING TAB ================= -->
+        <section class="tab-view" id="view-trending" data-view="trending">
+          <div class="summary-card">
+            <div class="summary-header">
+              <div>
+                <span class="eyebrow">HOT PICKS</span>
+                <h2 class="summary-title">Trending Game Deals</h2>
+                <p class="summary-sub">Ranked by Steam review score, Metacritic rating, and current discount.</p>
+              </div>
+              <span class="badge-accent" id="trending-count-badge">0 deals</span>
+            </div>
+          </div>
+          <div class="cards-grid" id="trending-grid"></div>
+        </section>
+
+        <!-- ================= VAULT TAB ================= -->
+        <section class="tab-view" id="view-vault" data-view="vault">
+          <div class="summary-card">
+            <div class="summary-header">
+              <div>
+                <span class="eyebrow">MY VAULT · LOCAL BROWSER STORAGE</span>
+                <h2 class="summary-title">Saved Deals &amp; Claimed Freebies</h2>
+                <p class="summary-sub">Zero trackers. Export your vault anytime as JSON or Markdown.</p>
+              </div>
+              <div class="value-badge" id="vault-saved-total">$0.00 saved</div>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="export-json-btn" class="btn btn-primary btn-small" data-i18n="exportJsonBtn">Export JSON</button>
+              <button type="button" id="export-md-btn" class="btn btn-secondary btn-small" data-i18n="exportMdBtn">Export Markdown</button>
+              <button type="button" id="clear-vault-btn" class="btn btn-ghost btn-small" data-i18n="clearVaultBtn">Clear Local Vault</button>
+            </div>
+          </div>
+
+          <h3 class="section-heading">Claimed Free Games &amp; Giveaways (<span id="vault-claimed-count">0</span>)</h3>
+          <div class="cards-grid" id="vault-claimed-grid"></div>
+
+          <h3 class="section-heading">Saved Wishlist Deals (<span id="vault-wishlist-count">0</span>)</h3>
+          <div class="cards-grid" id="vault-wishlist-grid"></div>
+        </section>
+
+        <!-- ================= INSTALL APK & PC APP TAB ================= -->
+        <section class="tab-view" id="view-install" data-view="install">
+          <div class="install-grid">
+            <article class="panel-card">
+              <span class="eyebrow">ANDROID APP</span>
+              <h2>Download omegame APK</h2>
+              <p class="panel-copy">
+                Install the native, ad-free <strong>omegame</strong> Android app directly from this website. Includes push notifications for free games &amp; giveaways, offline Room cache, Google Sign-In sync, 9 matte themes, and JSON/Markdown export.
+              </p>
+              <ul class="feature-list">
+                <li>100% ad-free &amp; no tracker clutter</li>
+                <li>Live free games from Epic Games, Steam, GOG &amp; itch.io</li>
+                <li>Fab Limited-Time Free, Unity Weekly &amp; CC0 assets tab</li>
+                <li>Android 7.0+ (API 24+) compatible</li>
+              </ul>
+              <div class="btn-row">
+                <a href="https://github.com/dheekerrx-prog/omegames/releases/download/1.0.1/omegame_1.0.1.apk" target="_blank" rel="noopener noreferrer" id="apk-releases-btn" class="btn btn-primary">Download v1.0.1 APK</a>
+                <a href="https://github.com/dheekerrx-prog/omegames/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">All Releases</a>
+                <a href="https://github.com/dheekerrx-prog/omegames/releases/download/1.0.1/omegame_1.0.1.apk" target="_blank" rel="noopener noreferrer" id="apk-download-btn" class="btn btn-ghost">Direct Link</a>
+                <button type="button" id="copy-site-link-btn" class="btn btn-ghost">Copy Link</button>
+              </div>
+              <p class="apk-status-note" id="apk-status-note">Latest release ready: <code>omegame_1.0.1.apk</code> (GitHub Releases)</p>
+            </article>
+
+            <article class="panel-card">
+              <span class="eyebrow">PC DESKTOP APP</span>
+              <h2>Install omegame on PC</h2>
+              <p class="panel-copy">
+                Run the exact same matte charcoal <strong>omegame</strong> interface on Windows, macOS, or Linux without an Android emulator. Install it straight from Chrome, Edge, or Brave as a standalone desktop window.
+              </p>
+              <ul class="feature-list">
+                <li>Dedicated window with omegame icon &amp; taskbar shortcut</li>
+                <li>Same Drops, Explore, Library, Trending &amp; Vault tabs as Android</li>
+                <li>Instant search, Limited-Time filter &amp; Hide Claimed toggle</li>
+                <li>Zero downloads or admin rights required</li>
+              </ul>
+              <div class="btn-row">
+                <button type="button" id="install-pwa-btn" class="btn btn-primary" disabled>Use Browser “Install” Icon</button>
+              </div>
+              <p class="apk-status-note" id="pwa-status-note">On Chrome/Edge, click the Install icon in the address bar if this button is dimmed.</p>
+            </article>
+          </div>
+
+          <article class="panel-card faq-card">
+            <span class="eyebrow">QUICK ANSWERS</span>
+            <h2>How to Install &amp; Sources</h2>
+            <details class="faq-item" open>
+              <summary>How do I install the APK on my Android phone?</summary>
+              <p>Tap <strong>Download from GitHub Releases</strong>, download the latest <code>.apk</code>, open it from your notifications or Downloads folder, enable “Install unknown apps” when prompted, and tap <strong>Install</strong>. Future updates can be installed directly inside the app.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why is the direct APK link optional?</summary>
+              <p>Releases are hosted on GitHub Releases (<code>dheekerrx-prog/omegames</code>) and mirrored in <code>downloads/</code>. Auto-update checks Firestore first, then GitHub Releases, then <code>downloads/version.json</code>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where do omegame free games, deals, and assets come from?</summary>
+              <p>omegame caches PC game deals on our server alongside official Steam app data, Epic Games promotions, itch.io free games RSS, GOG giveaways, Creator-published Fab &amp; Unity offers, and CC0 assets from Poly Haven, ambientCG, and Kenney.</p>
+            </details>
+          </article>
+        </section>
+
+        <!-- ================= ADMIN TAB (ID 0 & 1) ================= -->
+        <section class="tab-view" id="view-admin" data-view="admin">
+          <div class="panel-card" id="admin-access-denied">
+            <span class="eyebrow">RESTRICTED AREA</span>
+            <h2>Admin Access Required</h2>
+            <p class="panel-copy">
+              This console is restricted to server-verified <strong>Admin (ID 1)</strong> and <strong>Creator (ID 0)</strong> accounts. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-small" id="admin-go-signin-btn">Go to Settings Sign-In</button>
+            </div>
+          </div>
+
+          <div id="admin-controls-wrap" hidden>
+            <div class="panel-card">
+              <span class="eyebrow">ADMIN CONSOLE · ID 0 OR ID 1</span>
+              <h2>Send Push Notification (FCM)</h2>
+              <p class="panel-copy">
+                Broadcasts a Firebase Cloud Messaging notification to all subscribed omegame Android users (topic <code>omegame_all</code>) and logs it in Firestore <code>broadcasts</code>.
+              </p>
+              <form id="admin-notify-form" class="form-stack">
+                <label class="form-label">
+                  <span>Notification Type</span>
+                  <select id="admin-notify-type" class="select-compact select-full">
+                    <option value="free_game">Free Game</option>
+                    <option value="new_update">New Update</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </label>
+                <label class="form-label">
+                  <span>Title</span>
+                  <input type="text" id="admin-notify-title" class="search-input" maxlength="120" placeholder="e.g. Free Game Live on Epic!" required />
+                </label>
+                <label class="form-label">
+                  <span>Message</span>
+                  <textarea id="admin-notify-message" class="form-textarea" rows="3" maxlength="1000" placeholder="Write the notification message…" required></textarea>
+                </label>
+                <label class="form-label">
+                  <span>Link (optional https://)</span>
+                  <input type="url" id="admin-notify-link" class="search-input" placeholder="https://store.epicgames.com/en-US/free-games" />
+                </label>
+                <div class="btn-row">
+                  <button type="submit" id="admin-notify-submit-btn" class="btn btn-primary">Send Notification</button>
+                </div>
+                <p class="status-line" id="admin-notify-status"></p>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="section-head" style="margin-bottom:8px;">
+                <div>
+                  <span class="eyebrow">DELIVERY LOG · FIRESTORE + FCM</span>
+                  <h2>Recent Broadcasts &amp; Delivery Status</h2>
+                </div>
+                <button type="button" id="admin-refresh-broadcasts-btn" class="btn btn-secondary">Refresh</button>
+              </div>
+              <p class="panel-copy">
+                Shows whether Google FCM accepted each broadcast (Message ID), whether it was saved DB-only (missing <code>FIREBASE_SERVICE_ACCOUNT_JSON</code>), or failed — plus how many user devices confirmed receipt.
+              </p>
+              <p class="status-line" id="admin-broadcasts-status"></p>
+              <div id="admin-broadcasts-list" class="form-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= CREATOR TAB (ID 0 ONLY) ================= -->
+        <section class="tab-view" id="view-creator" data-view="creator">
+          <div class="panel-card" id="creator-access-denied">
+            <span class="eyebrow">RESTRICTED AREA</span>
+            <h2>Creator Access Required</h2>
+            <p class="panel-copy">
+              This console is restricted strictly to the server-verified <strong>Creator (ID 0)</strong> account. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-small" id="creator-go-signin-btn">Go to Settings Sign-In</button>
+            </div>
+          </div>
+
+          <div id="creator-controls-wrap" hidden>
+          <div class="panel-card">
+            <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
+            <h2>Publish Android APK Update</h2>
+            <p class="panel-copy">
+              Upload your signed APK to GitHub Releases (using the <strong>same signing key</strong> and a higher <code>versionCode</code>), then paste your release link and publish here. Publishing updates Firestore <code>appReleases/latest</code> and notifies all users via FCM.
+            </p>
+            <div class="notice-box" style="margin-bottom:14px;">
+              <strong>Access check:</strong> Only <strong>Creator (ID 0)</strong> can publish. Role is verified server-side from your Firebase Google Sign-In session on the <strong>Settings</strong> tab.
+            </div>
+            <form id="creator-publish-form" class="form-stack">
+              <div class="form-row-2">
+                <label class="form-label">
+                  <span>versionCode (integer)</span>
+                  <input type="number" id="creator-version-code" class="search-input" min="1" max="1000000" placeholder="e.g. 2" required />
+                </label>
+                <label class="form-label">
+                  <span>Version Name</span>
+                  <input type="text" id="creator-version-name" class="search-input" maxlength="40" placeholder="e.g. 1.0.2" required />
+                </label>
+              </div>
+              <label class="form-label">
+                <span>APK Download Link (HTTPS GitHub Releases or omegame.netlify.app)</span>
+                <input type="url" id="creator-apk-url" class="search-input" placeholder="https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1.0.2/omegame.apk" required />
+              </label>
+              <label class="form-label">
+                <span>Changelog</span>
+                <textarea id="creator-changelog" class="form-textarea" rows="4" maxlength="4000" placeholder="- Added Steam OpenID linking&#10;- Added dedicated Library page&#10;- Bug fixes &amp; speed improvements"></textarea>
+              </label>
+              <div class="btn-row">
+                <button type="submit" id="creator-publish-submit-btn" class="btn btn-primary">Publish Update &amp; Notify All Users</button>
+              </div>
+              <p class="status-line" id="creator-publish-status"></p>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
+            <h2>Manage Fab &amp; Unity Free Asset Offers</h2>
+            <p class="panel-copy">
+              Fab and Unity terms forbid automated scraping. Publish each rotating batch here with a valid future end date — expired offers are hidden automatically, and publishing notifies all users via FCM.
+            </p>
+            <form id="creator-asset-form" class="form-stack">
+              <div class="form-row-2">
+                <label class="form-label">
+                  <span>Provider</span>
+                  <select id="creator-asset-provider" class="select-compact select-full">
+                    <option value="fab">Fab Limited-Time Free</option>
+                    <option value="unity">Unity Publisher of the Week</option>
+                  </select>
+                </label>
+                <label class="form-label">
+                  <span>End Date (UTC)</span>
+                  <input type="datetime-local" id="creator-asset-ends" class="search-input" required />
+                </label>
+              </div>
+              <label class="form-label">
+                <span>Asset Title</span>
+                <input type="text" id="creator-asset-title" class="search-input" maxlength="140" placeholder="e.g. Medieval Village Environment Pack" required />
+              </label>
+              <label class="form-label">
+                <span>Claim URL (HTTPS)</span>
+                <input type="url" id="creator-asset-claim-url" class="search-input" placeholder="https://www.fab.com/limited-time-free" required />
+              </label>
+              <label class="form-label">
+                <span>Optional Preview Image URL (HTTPS)</span>
+                <input type="url" id="creator-asset-image-url" class="search-input" placeholder="https://..." />
+              </label>
+              <label class="form-label">
+                <span>Description</span>
+                <textarea id="creator-asset-desc" class="form-textarea" rows="2" maxlength="600" placeholder="Short summary of what's included in this free offer…"></textarea>
+              </label>
+              <label class="settings-row">
+                <span>
+                  <strong>Notify all users (FCM)</strong>
+                  <small>Send push notification when this batch is published</small>
+                </span>
+                <input type="checkbox" id="creator-asset-notify" checked />
+              </label>
+              <div class="btn-row">
+                <button type="submit" id="creator-asset-submit-btn" class="btn btn-primary">Publish Asset Offer</button>
+              </div>
+              <p class="status-line" id="creator-asset-status"></p>
+            </form>
+            <div id="creator-active-assets-list" class="search-results-list" style="margin-top:16px;"></div>
+          </div>
+          </div>
+        </section>
+
+        <!-- ================= SETTINGS TAB ================= -->
+        <section class="tab-view" id="view-settings" data-view="settings">
+          <div class="settings-grid">
+            <article class="panel-card">
+              <span class="eyebrow" data-i18n="settingsLangEyebrow">LANGUAGE</span>
+              <h2 data-i18n="settingsLangTitle">Language &amp; Direction</h2>
+              <p class="panel-copy" data-i18n="settingsLangSub">Choose your language. Arabic switches the entire layout to right-to-left automatically.</p>
+              <div class="lang-picker" role="group" aria-label="Language">
+                <button type="button" class="lang-btn is-active" id="lang-en-btn" data-lang="en">English</button>
+                <button type="button" class="lang-btn" id="lang-ar-btn" data-lang="ar">العربية</button>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <span class="eyebrow" data-i18n="settingsCurrencyEyebrow">REGION</span>
+              <h2 data-i18n="settingsCurrencyTitle">Currency</h2>
+              <p class="panel-copy" data-i18n="settingsCurrencySub">Convert game prices and gift values automatically.</p>
+              <select id="settings-currency-select" class="select-compact select-full" aria-label="Currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </article>
+
+            <article class="panel-card">
+              <span class="eyebrow" data-i18n="settingsThemeEyebrow">APPEARANCE</span>
+              <h2 data-i18n="settingsThemeTitle">Accent Theme</h2>
+              <p class="panel-copy" data-i18n="settingsThemeSub">Matches the matte charcoal palette of the omegame Android app.</p>
+              <div class="settings-swatches" role="group" aria-label="Accent color theme">
+                <button type="button" class="swatch swatch-mint is-active" data-theme="mint" aria-label="Mint theme" title="Mint"></button>
+                <button type="button" class="swatch swatch-cobalt" data-theme="cobalt" aria-label="Cobalt theme" title="Cobalt"></button>
+                <button type="button" class="swatch swatch-amber" data-theme="amber" aria-label="Amber theme" title="Amber"></button>
+                <button type="button" class="swatch swatch-crimson" data-theme="crimson" aria-label="Crimson theme" title="Crimson"></button>
+                <button type="button" class="swatch swatch-mono" data-theme="mono" aria-label="Mono theme" title="Mono"></button>
+              </div>
+            </article>
+
+            <article class="panel-card">
+              <span class="eyebrow" data-i18n="settingsDropsEyebrow">FEED</span>
+              <h2 data-i18n="settingsDropsTitle">Drop Feed Defaults</h2>
+              <div class="settings-toggle-list">
+                <label class="settings-row">
+                  <span>
+                    <strong data-i18n="limitedOnlyBtn">Limited-Time Only</strong>
+                    <small data-i18n="limitedOnlyDesc">Hide permanent Free-to-Play games from Drops</small>
+                  </span>
+                  <input type="checkbox" id="settings-toggle-limited" />
+                </label>
+                <label class="settings-row">
+                  <span>
+                    <strong data-i18n="hideClaimedBtn">Hide Claimed</strong>
+                    <small data-i18n="hideClaimedDesc">Keep your feed focused on unclaimed gifts</small>
+                  </span>
+                  <input type="checkbox" id="settings-toggle-hide-claimed" />
+                </label>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel-card" id="web-account-card">
+            <span class="eyebrow">GOOGLE ACCOUNT · LIBRARY SYNC</span>
+            <h2>Sign In with Google</h2>
+            <p class="panel-copy">
+              Sign in with Google to view your Epic games synced from the Android app. Admin and Creator consoles stay hidden unless your server-verified account role authorizes them.
+            </p>
+            <div class="auth-status-row" id="web-auth-status-row">
+              <span class="pill" id="web-auth-badge">Signed Out</span>
+              <span class="card-meta-text" id="web-auth-email">Configure your public Firebase Web App JSON below or sign in.</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="web-google-signin-btn" class="btn btn-primary btn-small">Sign in with Google</button>
+              <button type="button" id="web-signout-btn" class="btn btn-ghost btn-small" hidden>Sign Out</button>
+            </div>
+            <details class="faq-item" style="margin-top:14px;">
+              <summary>Firebase Web App Config (Stored in Your Browser Only)</summary>
+              <p style="margin-bottom:8px;">Paste your public Firebase Web App config JSON (from Firebase Console → Project Settings → Web app). Never paste a Service Account key here.</p>
+              <textarea id="firebase-web-config-input" class="form-textarea" rows="4" placeholder='{"apiKey":"...","authDomain":"gen-lang-client-0287332820.firebaseapp.com","projectId":"gen-lang-client-0287332820","appId":"..."}'></textarea>
+              <div class="btn-row">
+                <button type="button" id="save-firebase-config-btn" class="btn btn-secondary btn-small">Save Config Locally</button>
+                <button type="button" id="clear-firebase-config-btn" class="btn btn-ghost btn-small">Clear</button>
+              </div>
+            </details>
+          </article>
+
+          <article class="panel-card">
+            <span class="eyebrow" data-i18n="settingsDataEyebrow">DATA</span>
+            <h2 data-i18n="settingsDataTitle">Vault Export &amp; Privacy</h2>
+            <p class="panel-copy" data-i18n="settingsPrivacyBody">No ads, no trackers, zero API keys in the client. Deals and assets are cached server-side and respect every source's attribution rules.</p>
+            <div class="btn-row">
+              <button type="button" id="settings-export-json-btn" class="btn btn-primary btn-small" data-i18n="exportJsonBtn">Export JSON</button>
+              <button type="button" id="settings-export-md-btn" class="btn btn-secondary btn-small" data-i18n="exportMdBtn">Export Markdown</button>
+              <button type="button" id="settings-clear-vault-btn" class="btn btn-ghost btn-small" data-i18n="clearVaultBtn">Clear Local Vault</button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (Mirrors Android NavigationBar) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="nav-btn is-active" data-tab="drops" data-i18n="navDrops">Drops</button>
+    <button type="button" class="nav-btn" data-tab="assets" data-i18n="navAssets">Assets</button>
+    <button type="button" class="nav-btn" data-tab="explore" data-i18n="navExplore">Explore</button>
+    <button type="button" class="nav-btn" data-tab="library" data-i18n="navLibrary">Library</button>
+    <button type="button" class="nav-btn" data-tab="trending" data-i18n="navTrending">Trending</button>
+    <button type="button" class="nav-btn" data-tab="vault" data-i18n="navVault">Vault</button>
+    <button type="button" class="nav-btn" data-tab="install" data-i18n="navInstall">Install</button>
+    <button type="button" class="nav-btn" data-tab="admin" data-role-gate="admin" data-i18n="navAdmin" hidden>Admin</button>
+    <button type="button" class="nav-btn" data-tab="creator" data-role-gate="creator" data-i18n="navCreator" hidden>Creator</button>
+    <button type="button" class="nav-btn" data-tab="settings" data-i18n="navSettings">Settings</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

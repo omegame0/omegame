@@ -1,0 +1,17 @@
+{
+  "name": "omegame — Free Games & Deals",
+  "short_name": "omegame",
+  "description": "Track free games, giveaways, and deals across PC, Mobile, and Console. Official web hub for the ad-free omegame Android app.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0F14",
+  "theme_color": "#0C0F14",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
