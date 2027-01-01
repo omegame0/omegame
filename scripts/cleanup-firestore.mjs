@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Safe dry-run-by-default cleanup utility for trashed/legacy omegame Firestore records.
- * Kept under website/scripts/ (run locally — never deployed on GitHub Pages).
+ * Run locally; the website does not invoke it.
  *
  * Usage:
  *   FIREBASE_SERVICE_ACCOUNT_JSON='{"client_email":"...","private_key":"..."}' \
- *     node website/scripts/cleanup-firestore.mjs
- *   FIREBASE_SERVICE_ACCOUNT_JSON='...' node website/scripts/cleanup-firestore.mjs --confirm
+ *     node scripts/cleanup-firestore.mjs
+ *   FIREBASE_SERVICE_ACCOUNT_JSON='...' node scripts/cleanup-firestore.mjs --confirm
  */
 import crypto from "node:crypto";
 import fs from "node:fs";

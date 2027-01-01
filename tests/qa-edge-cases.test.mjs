@@ -24,7 +24,7 @@ test("website SEO, manifest, and APK download links target GitHub Pages & GitHub
   const robots = readWeb("robots.txt");
   const sitemap = readWeb("sitemap.xml");
   const manifest = JSON.parse(readWeb("manifest.webmanifest"));
-  const workflow = fs.readFileSync(new URL("../../.github/workflows/pages.yml", import.meta.url), "utf8");
+  const workflow = fs.readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
 
   assert.ok(html.includes('href="https://omegame0.github.io/omegame/"'));
   assert.ok(html.includes("https://github.com/omegame0/omegame/releases/download/1.0.1/omegame_1.0.1.apk"));
@@ -33,7 +33,8 @@ test("website SEO, manifest, and APK download links target GitHub Pages & GitHub
   assert.equal(manifest.start_url, "./");
   assert.equal(manifest.scope, "./");
   assert.equal(manifest.icons[0].src, "logo.png");
-  assert.ok(workflow.includes('path: "website"'));
+  assert.ok(workflow.includes('branches: ["website"]'));
+  assert.ok(workflow.includes('path: "."'));
   assert.ok(workflow.includes("enablement: true"));
   assert.ok(workflow.includes("actions/deploy-pages@"));
 });
@@ -81,14 +82,6 @@ test("website HTML references only existing local assets", () => {
     assert.ok(html.includes(asset), `Expected index.html to reference ${asset}`);
     assert.equal(fs.existsSync(new URL(asset, WEBSITE_DIR)), true, `Missing local asset: ${asset}`);
   }
-});
-
-test("firestore.rules prevents clients from self-assigning reserved accountNumber 0 or 1", () => {
-  const rules = fs.readFileSync(new URL("../../firestore.rules", import.meta.url), "utf8");
-  assert.ok(rules.includes("d.accountNumber >= 2"));
-  assert.ok(rules.includes("data.accountNumber >= 2"));
-  assert.ok(rules.includes("incoming().nextNumber == 3"));
-  assert.ok(rules.includes("data.accountNumber == callerAccountNumber()"));
 });
 
 test("cleanup-firestore classifies only expired assetDrops and removed-aggregator docs", async () => {

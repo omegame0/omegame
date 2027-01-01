@@ -3,7 +3,7 @@
 Expected GitHub Pages URL: **`https://omegame0.github.io/omegame/`**
 Repository & Releases: **`https://github.com/omegame0/omegame`**
 
-This folder is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons) designed to be hosted on **GitHub Pages** with zero server config.
+This repository is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons) designed to be hosted on **GitHub Pages** with zero server config.
 
 ## What's Inside
 - `index.html` — Main web app shell and SEO metadata
@@ -16,14 +16,14 @@ This folder is a **100% static website** (HTML, CSS, JS, PWA manifest, and icons
 ## Deploy on GitHub Pages
 1. Push this repository to GitHub (`omegame0/omegame`).
 2. Open **Settings → Pages** in your GitHub repository.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions** (uses `.github/workflows/pages.yml` to publish `website/` automatically on every push to `main`).
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**. The workflow publishes the repository root on every push to the `website` branch.
 4. Wait ~1 minute and open **`https://omegame0.github.io/omegame/`**.
 
 ## Android APK Releases
-APKs are hosted directly on **GitHub Releases**, not inside `website/`:
+APKs are hosted directly on **GitHub Releases**:
 1. Create a new GitHub Release in `omegame0/omegame` (for example tag `1.0.2`).
 2. Attach your signed APK (same signing key, higher `versionCode`).
-3. Update the release download link in `website/index.html` (and publish via the Creator console to update Firestore `appReleases/latest`).
+3. Update the release download link in `index.html` (and publish via the Creator console to update Firestore `appReleases/latest`).
 
 ## Static Hosting Notes (GitHub Pages vs. Backend Server)
 Because GitHub Pages serves static files only:
