@@ -90,8 +90,8 @@
       navTrending: "Trending",
       navVault: "Vault",
       navInstall: "Install",
-      navAdmin: "Admin",
-      navCreator: "Creator",
+      navAdmin: "Management",
+      navCreator: "Publishing",
       navSettings: "Settings",
       libraryEyebrow: "MY GAME LIBRARY",
       librarySub: "Search, filter by store, sync via Google, or add Epic, Steam & GOG games manually.",
@@ -144,8 +144,8 @@
         trending: ["Trending Deals", "Top-rated offers ranked by Steam & Metacritic scores"],
         vault: ["My Vault", "Claimed freebies & saved deals stored privately in your browser"],
         install: ["Install omegame", "Download the Android APK from GitHub Releases or install on PC"],
-        admin: ["Admin Console", "Publish DB-only broadcasts via Firestore (ID 0 or ID 1)"],
-        creator: ["Creator Console", "Publish APK updates & Fab/Unity asset batches (ID 0)"],
+        admin: ["Management Console", "Publish DB-only broadcasts via Firestore"],
+        creator: ["Publishing Console", "Publish APK updates & Fab/Unity asset batches"],
         settings: ["Settings", "Language, currency, theme & drop feed preferences"],
       },
       viewOnly: "View Only",
@@ -222,8 +222,8 @@
         trending: ["العروض الرائجة", "أفضل العروض تقييماً حسب Steam و Metacritic"],
         vault: ["خزنتي", "الهدايا المستلمة والعروض المحفوظة محلياً"],
         install: ["تثبيت omegame", "حمّل تطبيق أندرويد APK من GitHub Releases أو ثبّت نسخة الحاسوب"],
-        admin: ["لوحة الإدارة", "نشر إشعارات داخل قاعدة البيانات (للمعرّف 0 أو 1 فقط)"],
-        creator: ["لوحة المطور", "نشر تحديثات APK وعروض Fab و Unity (للمعرّف 0 فقط)"],
+        admin: ["لوحة الإدارة", "نشر إشعارات داخل قاعدة البيانات للحسابات المصرح لها فقط"],
+        creator: ["لوحة النشر", "نشر تحديثات APK وعروض Fab و Unity للحسابات المصرح لها فقط"],
         settings: ["الإعدادات", "اللغة والعملة والمظهر وتفضيلات الهدايا"],
       },
       viewOnly: "عرض فقط",
@@ -463,10 +463,10 @@
 
   function switchTab(tabId) {
     if (tabId === "admin" && !canAccessAdmin()) {
-      showToast("Admin access required.");
+      showToast("Authorized access required.");
       tabId = "settings";
     } else if (tabId === "creator" && !canAccessCreator()) {
-      showToast("Creator access required.");
+      showToast("Publisher access required.");
       tabId = "settings";
     }
     currentTab = tabId;
@@ -1734,7 +1734,7 @@
     }
   }
 
-  // ================= ADMIN & CREATOR (FIREBASE WEB AUTH — DEFAULT DENY) =================
+  // ================= AUTHORIZED PUBLISHERS (FIREBASE WEB AUTH — DEFAULT DENY) =================
   function parseRoleFromFirestoreProfile(doc) {
     const rawVal = doc?.fields?.accountNumber?.integerValue;
     if (typeof rawVal !== "string" || !/^\d+$/.test(rawVal)) {
@@ -1792,17 +1792,16 @@
         badge.textContent = "Verifying…";
         badge.className = "pill";
       } else if (currentWebRole === "creator") {
-        badge.textContent = "Creator (ID 0)";
+        badge.textContent = "Authorized Publisher";
         badge.className = "pill pill-free";
       } else if (currentWebRole === "admin") {
-        badge.textContent = "Admin (ID 1)";
+        badge.textContent = "Authorized Manager";
         badge.className = "pill pill-free";
       } else {
         badge.textContent = "Signed In · Player";
         badge.className = "pill";
       }
-      const idSuffix = currentAccountNumber !== null ? ` · ID #${currentAccountNumber}` : "";
-      emailEl.textContent = `${firebaseUser.email || firebaseUser.uid}${idSuffix}`;
+      emailEl.textContent = firebaseUser.email || firebaseUser.uid;
       if (signInBtn) signInBtn.hidden = true;
       if (signOutBtn) signOutBtn.hidden = false;
     } else {
@@ -2234,7 +2233,7 @@
     showToast("Disconnected Steam account.");
   });
 
-  // Admin & Creator event wiring
+  // Authorized role event wiring
   const savedFbCfg = localStorage.getItem(FIREBASE_CFG_KEY);
   if (savedFbCfg) {
     document.getElementById("firebase-web-config-input").value = savedFbCfg;
@@ -2281,7 +2280,7 @@
     const statusEl = document.getElementById("admin-broadcasts-status");
     if (!listEl) return;
     if (!canAccessAdmin()) {
-      if (statusEl) statusEl.textContent = "Admin or Creator access required to view delivery logs.";
+      if (statusEl) statusEl.textContent = "Authorized access required to view delivery logs.";
       listEl.innerHTML = "";
       return;
     }
@@ -2361,7 +2360,7 @@
           const totalTarget = Math.max(item.targetUserCount || 0, item.subscribedCount || 0);
           const countText =
             item.receivedCount === null
-              ? "Receipts hidden (Admin/Creator only)"
+              ? "Receipts hidden (authorized users only)"
               : totalTarget > 0
                 ? `${item.receivedCount} / ${totalTarget} ${totalTarget === 1 ? "user" : "users"} confirmed`
                 : `${item.receivedCount} ${item.receivedCount === 1 ? "user" : "users"} confirmed`;
@@ -2398,7 +2397,7 @@
     const statusEl = document.getElementById("admin-notify-status");
     const submitBtn = document.getElementById("admin-notify-submit-btn");
     if (!canAccessAdmin()) {
-      statusEl.textContent = "Admin (ID 1) or Creator (ID 0) access required.";
+      statusEl.textContent = "Authorized management or publishing access required.";
       return;
     }
     submitBtn.disabled = true;
@@ -2442,7 +2441,7 @@
     const statusEl = document.getElementById("creator-publish-status");
     const submitBtn = document.getElementById("creator-publish-submit-btn");
     if (!canAccessCreator()) {
-      statusEl.textContent = "Creator (ID 0) access required.";
+      statusEl.textContent = "Authorized publishing access required.";
       return;
     }
     submitBtn.disabled = true;
@@ -2505,7 +2504,7 @@
       const statusEl = document.getElementById("creator-asset-status");
       const submitBtn = document.getElementById("creator-asset-submit-btn");
       if (!canAccessCreator()) {
-        statusEl.textContent = "Creator (ID 0) access required.";
+        statusEl.textContent = "Authorized publishing access required.";
         return;
       }
       submitBtn.disabled = true;

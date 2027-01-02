@@ -8,7 +8,7 @@ This repository is a **100% static website** (HTML, CSS, JS, PWA manifest, and i
 ## What's Inside
 - `index.html` — Main web app shell and SEO metadata
 - `styles.css` — Matte charcoal Material 3 styles (with 5 accent themes & RTL Arabic support)
-- `app.js` — Client logic (Drops, Assets, Explore, Library, Trending, Vault, Settings, and role-gated Firestore Admin/Creator forms)
+- `app.js` — Client logic (Drops, Assets, Explore, Library, Trending, Vault, Settings, and role-gated Firestore publishing forms)
 - `manifest.webmanifest`, `logo.png`, `robots.txt`, `sitemap.xml` — PWA & search metadata
 - `scripts/cleanup-firestore.mjs` — Local CLI script (dry-run by default) to inspect or remove trashed Firestore documents
 - `tests/qa-edge-cases.test.mjs` — Automated Node test suite for static site checks and security guards
@@ -23,7 +23,7 @@ This repository is a **100% static website** (HTML, CSS, JS, PWA manifest, and i
 APKs are hosted directly on **GitHub Releases**:
 1. Create a new GitHub Release in `omegame0/omegame` (for example tag `1.0.2`).
 2. Attach your signed APK (same signing key, higher `versionCode`).
-3. Update the release download link in `index.html` (and publish via the Creator console to update Firestore `appReleases/latest`).
+3. Update the release download link in `index.html` (and use the authorized publishing console to update Firestore `appReleases/latest`).
 
 ## Static Hosting Notes (GitHub Pages vs. Backend Server)
 Because GitHub Pages serves static files only:

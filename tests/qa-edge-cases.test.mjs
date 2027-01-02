@@ -39,7 +39,7 @@ test("website SEO, manifest, and APK download links target GitHub Pages & GitHub
   assert.ok(workflow.includes("actions/deploy-pages@"));
 });
 
-test("website hides Admin/Creator tabs and controls by default with [hidden] CSS enforcement", () => {
+test("website hides restricted management and publishing tabs and controls by default with [hidden] CSS enforcement", () => {
   const html = readWeb("index.html");
   const css = readWeb("styles.css");
   const appJs = readWeb("app.js");

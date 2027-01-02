@@ -150,11 +150,11 @@
         </button>
         <button type="button" class="nav-btn" data-tab="admin" data-role-gate="admin" hidden>
           <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-          <span data-i18n="navAdmin">Admin</span>
+          <span data-i18n="navAdmin">Management</span>
         </button>
         <button type="button" class="nav-btn" data-tab="creator" data-role-gate="creator" hidden>
           <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
-          <span data-i18n="navCreator">Creator</span>
+          <span data-i18n="navCreator">Publishing</span>
         </button>
         <button type="button" class="nav-btn" data-tab="settings">
           <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
@@ -276,7 +276,7 @@
               <div>
                 <span class="eyebrow">GAME DEV ASSETS</span>
                 <h2 class="summary-title">Fab Freebies, Unity Weekly &amp; CC0 Packs</h2>
-                <p class="summary-sub">Expired offers are hidden automatically. Claim directly from the official creator or store page.</p>
+                <p class="summary-sub">Expired offers are hidden automatically. Claim directly from the official publisher or store page.</p>
               </div>
               <button type="button" id="assets-refresh-btn" class="btn btn-secondary btn-small">Refresh Assets</button>
             </div>
@@ -486,7 +486,7 @@
                 <li>Dedicated window with omegame icon &amp; taskbar shortcut</li>
                 <li>Same Drops, Explore, Library, Trending &amp; Vault tabs as Android</li>
                 <li>Instant search, Limited-Time filter &amp; Hide Claimed toggle</li>
-                <li>Zero downloads or admin rights required</li>
+                <li>Zero downloads or elevated permissions required</li>
               </ul>
               <div class="btn-row">
                 <button type="button" id="install-pwa-btn" class="btn btn-primary" disabled>Use Browser “Install” Icon</button>
@@ -508,18 +508,18 @@
             </details>
             <details class="faq-item">
               <summary>Where do omegame free games, deals, and assets come from?</summary>
-              <p>omegame loads public PC game deals, official store portals (Epic Games, Steam, GOG, itch.io), Creator-published Fab &amp; Unity offers from Firestore, and CC0 assets from Poly Haven, ambientCG, and Kenney.</p>
+              <p>omegame loads public PC game deals, official store portals (Epic Games, Steam, GOG, itch.io), publisher offers from Firestore, and CC0 assets from Poly Haven, ambientCG, and Kenney.</p>
             </details>
           </article>
         </section>
 
-        <!-- ================= ADMIN TAB (ID 0 & 1) ================= -->
+        <!-- ================= MANAGEMENT TAB ================= -->
         <section class="tab-view" id="view-admin" data-view="admin">
           <div class="panel-card" id="admin-access-denied">
             <span class="eyebrow">RESTRICTED AREA</span>
-            <h2>Admin Access Required</h2>
+            <h2>Authorized Access Required</h2>
             <p class="panel-copy">
-              This console is restricted to server-verified <strong>Admin (ID 1)</strong> and <strong>Creator (ID 0)</strong> accounts. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
+              This console is restricted to server-verified authorized accounts. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
             </p>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-small" id="admin-go-signin-btn">Go to Settings Sign-In</button>
@@ -528,10 +528,10 @@
 
           <div id="admin-controls-wrap" hidden>
             <div class="panel-card">
-              <span class="eyebrow">ADMIN CONSOLE · ID 0 OR ID 1</span>
+              <span class="eyebrow">MANAGEMENT CONSOLE</span>
               <h2>Publish Broadcast Notification (DB Only)</h2>
               <p class="panel-copy">
-                Saves a broadcast directly to Firestore <code>broadcasts</code> using your verified Admin/Creator Google session. Users see it inside the app; sending background FCM pushes requires a backend server.
+                Saves a broadcast directly to Firestore <code>broadcasts</code> using your verified authorized Google session. Users see it inside the app; sending background FCM pushes requires a backend server.
               </p>
               <form id="admin-notify-form" class="form-stack">
                 <label class="form-label">
@@ -578,13 +578,13 @@
           </div>
         </section>
 
-        <!-- ================= CREATOR TAB (ID 0 ONLY) ================= -->
+        <!-- ================= PUBLISHING TAB ================= -->
         <section class="tab-view" id="view-creator" data-view="creator">
           <div class="panel-card" id="creator-access-denied">
             <span class="eyebrow">RESTRICTED AREA</span>
-            <h2>Creator Access Required</h2>
+            <h2>Publisher Access Required</h2>
             <p class="panel-copy">
-              This console is restricted strictly to the server-verified <strong>Creator (ID 0)</strong> account. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
+              This console is restricted strictly to server-verified publishing accounts. Sign in with Google on the <strong>Settings</strong> tab to verify your account role.
             </p>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-small" id="creator-go-signin-btn">Go to Settings Sign-In</button>
@@ -593,13 +593,13 @@
 
           <div id="creator-controls-wrap" hidden>
           <div class="panel-card">
-            <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
+            <span class="eyebrow">PUBLISHING CONSOLE</span>
             <h2>Publish Android APK Update</h2>
             <p class="panel-copy">
               Upload your signed APK to GitHub Releases (using the <strong>same signing key</strong> and a higher <code>versionCode</code>), then paste your release link and publish here. Publishing updates Firestore <code>appReleases/latest</code> and logs a broadcast entry for users.
             </p>
             <div class="notice-box" style="margin-bottom:14px;">
-              <strong>Access check:</strong> Only <strong>Creator (ID 0)</strong> can publish. Firestore security rules enforce your role directly on your Firebase Google Sign-In token.
+              <strong>Access check:</strong> Only an authorized publisher can publish. Firestore security rules enforce your role directly on your Firebase Google Sign-In token.
             </div>
             <form id="creator-publish-form" class="form-stack">
               <div class="form-row-2">
@@ -628,7 +628,7 @@
           </div>
 
           <div class="panel-card">
-            <span class="eyebrow">CREATOR CONSOLE · ID 0 ONLY</span>
+            <span class="eyebrow">PUBLISHING CONSOLE</span>
             <h2>Manage Fab &amp; Unity Free Asset Offers</h2>
             <p class="panel-copy">
               Fab and Unity terms forbid automated scraping. Publish each rotating batch directly to Firestore with a valid future end date — expired offers are hidden automatically.
@@ -744,7 +744,7 @@
             <span class="eyebrow">GOOGLE ACCOUNT · LIBRARY SYNC</span>
             <h2>Sign In with Google</h2>
             <p class="panel-copy">
-              Sign in with Google to view your Epic games synced from the Android app. Admin and Creator consoles stay hidden unless your server-verified account role authorizes them.
+              Sign in with Google to view your Epic games synced from the Android app. Restricted consoles stay hidden unless your server-verified account role authorizes them.
             </p>
             <div class="auth-status-row" id="web-auth-status-row">
               <span class="pill" id="web-auth-badge">Signed Out</span>
@@ -789,8 +789,8 @@
     <button type="button" class="nav-btn" data-tab="trending" data-i18n="navTrending">Trending</button>
     <button type="button" class="nav-btn" data-tab="vault" data-i18n="navVault">Vault</button>
     <button type="button" class="nav-btn" data-tab="install" data-i18n="navInstall">Install</button>
-    <button type="button" class="nav-btn" data-tab="admin" data-role-gate="admin" data-i18n="navAdmin" hidden>Admin</button>
-    <button type="button" class="nav-btn" data-tab="creator" data-role-gate="creator" data-i18n="navCreator" hidden>Creator</button>
+    <button type="button" class="nav-btn" data-tab="admin" data-role-gate="admin" data-i18n="navAdmin" hidden>Management</button>
+    <button type="button" class="nav-btn" data-tab="creator" data-role-gate="creator" data-i18n="navCreator" hidden>Publishing</button>
     <button type="button" class="nav-btn" data-tab="settings" data-i18n="navSettings">Settings</button>
   </nav>
 
