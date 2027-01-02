@@ -27,6 +27,4 @@ APKs are hosted directly on **GitHub Releases**:
 
 ## Static Hosting Notes (GitHub Pages vs. Backend Server)
 Because GitHub Pages serves static files only:
-- **Public feeds & assets** load directly from browser-reachable public APIs and Firestore (`assetDrops` public read). Any blocked upstream falls back cleanly to official store links.
-- **Admin/Creator consoles** stay hidden unless a Google-authenticated user verifies as Creator (`accountNumber == 0`) or Admin (`accountNumber == 1`) in Firestore. Saves write directly to Firestore (`deliveryStatus: "db_only"`) — **FCM push notifications** require a server holding `FIREBASE_SERVICE_ACCOUNT_JSON`.
-- **Steam OpenID linking** requires a server callback; on GitHub Pages, use search/manual add in the Library tab or the Android app.
+
